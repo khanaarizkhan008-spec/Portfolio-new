@@ -72,20 +72,7 @@ export async function POST(request: NextRequest) {
       console.log(`[Contact Webhook] No CONTACT_WEBHOOK_URL configured. Message from ${name} (${email}): ${message}`);
     }
 
-    // Save to the database for the admin dashboard inbox
-    try {
-      const { prisma } = await import("@/lib/prisma");
-      await prisma.contactMessage.create({
-        data: {
-          name,
-          email,
-          message,
-        },
-      });
-      console.log(`[Contact Message] Saved to database from ${email}`);
-    } catch (dbError) {
-      console.error("[Contact Message] Database save failed:", dbError);
-    }
+
 
     return NextResponse.json(
       { success: true, message: "Message dispatched successfully! I will get back to you shortly." },
