@@ -10,9 +10,10 @@ import {
   Calendar,
   CheckCircle2,
   Code2,
-  Layers,
   Sparkles,
-  BookOpen
+  Layers,
+  BookOpen,
+  ArrowUpRight
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
 import ProjectCard, { ProjectData } from "@/components/ProjectCard";
@@ -141,7 +142,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-200">
       
-      {/* Container with max content width of ~1150px */}
+      {/* Container */}
       <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 space-y-20 sm:space-y-28">
         
         {/* ======================================================= */}
@@ -263,20 +264,30 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 2. SELECTED WORK SECTION */}
+        {/* 2. SELECTED WORK SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="work" className="space-y-8 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Portfolio &amp; Builds
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Selected work
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
-              These are the products I’ve spent the most time building, breaking, and improving. Some are polished prototypes; others are experiments that taught me something important.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Portfolio &amp; Builds
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Selected work
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+                These are the products I’ve spent the most time building, breaking, and improving. Some are polished prototypes; others are experiments that taught me something important.
+              </p>
+            </div>
+
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>View all projects</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           {/* Project Cards Grid */}
@@ -289,20 +300,30 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 3. ABOUT SECTION */}
+        {/* 3. ABOUT SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="about" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Background
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              About me
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Background
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                About me
+              </h2>
+            </div>
+
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>Read full story</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
+          <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-4 text-base sm:text-lg text-zinc-300 leading-relaxed shadow-xl">
             <p>
               I’m Mohammad Aariz Khan, a Computer Science student based in Chennai, India. My current focus is AI/ML, data science, and full-stack product development.
             </p>
@@ -317,17 +338,27 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 4. HOW I WORK SECTION */}
+        {/* 4. HOW I WORK SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="how-i-work" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Engineering Mindset
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              How I work
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Engineering Mindset
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                How I work
+              </h2>
+            </div>
+
+            <Link
+              href="/how-i-work"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>Explore full framework</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -354,17 +385,27 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 5. EDUCATION AND CERTIFICATION */}
+        {/* 5. EDUCATION AND CERTIFICATION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="education" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Academics &amp; Credentials
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Education and learning
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Academics &amp; Credentials
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Education and learning
+              </h2>
+            </div>
+
+            <Link
+              href="/experience"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>View full timeline</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="space-y-4">
@@ -463,20 +504,30 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 6. TECHNICAL TOOLBOX SECTION */}
+        {/* 6. TECHNICAL TOOLBOX SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="toolbox" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Skills &amp; Technologies
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Technical toolbox
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
-              An honest snapshot of what I work with day-to-day versus what I have experimented with or am currently exploring.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Skills &amp; Technologies
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Technical toolbox
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+                An honest snapshot of what I work with day-to-day versus what I have experimented with or am currently exploring.
+              </p>
+            </div>
+
+            <Link
+              href="/skills"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>View full toolbox</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -518,20 +569,30 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 7. BUILD NOTES / ARTICLES SECTION */}
+        {/* 7. BUILD NOTES / ARTICLES SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="notes" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Learnings &amp; Reflections
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Build notes
-            </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
-              Honest notes and post-mortems from building prototypes, testing AI models, and refining user flows.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Learnings &amp; Reflections
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Build notes
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+                Honest notes and post-mortems from building prototypes, testing AI models, and refining user flows.
+              </p>
+            </div>
+
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>View all notes</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="space-y-4">
@@ -569,17 +630,27 @@ export default function Home() {
         </section>
 
         {/* ======================================================= */}
-        {/* 8. CONTACT SECTION */}
+        {/* 8. CONTACT SECTION (GLIMPSE) */}
         {/* ======================================================= */}
         <section id="contact" className="space-y-6 scroll-mt-28">
           
-          <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-              Contact
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Let&rsquo;s talk
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Contact
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Let&rsquo;s talk
+              </h2>
+            </div>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0 group self-start sm:self-auto"
+            >
+              <span>Full contact page</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <ContactForm email="khanaarizkhan008@gmail.com" location="Chennai, Tamil Nadu, India" />

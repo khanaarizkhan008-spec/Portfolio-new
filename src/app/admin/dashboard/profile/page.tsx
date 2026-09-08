@@ -6,9 +6,9 @@ import {
   BriefcaseBusiness,
   Mail,
   Image as ImageIcon,
-  CalendarDays,
-  Rocket,
-  Trophy,
+  MapPin,
+  Sparkles,
+  FileText
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -18,222 +18,188 @@ export default async function ProfilePage() {
     where: { id: "profile-1" },
   });
 
-  if (!profile) {
-    return <div className="p-4 text-center">Profile not found.</div>;
-  }
+  const activeProfile = profile || {
+    name: "Mohammad Aariz Khan",
+    role: "Computer Science Student · AI/ML & Full-Stack Development",
+    bio: "I’m a Computer Science student based in Chennai, India, focused on AI/ML, data science, and full-stack development. I build web applications and AI tools that make complex information easier to understand and use.",
+    github: "https://github.com/khanaarizkhan008-spec",
+    linkedin: "https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/",
+    twitter: "https://x.com/rizz-khan",
+    email: "khanaarizkhan008@gmail.com",
+    location: "Chennai, Tamil Nadu, India",
+    availability: "Open to internships, collaborations, and interesting software projects.",
+    resumeUrl: "",
+    yearsBuilding: 0,
+    projectsShipped: 3,
+    hackathonsEntered: 0,
+  };
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">Profile Settings</h1>
+      <div className="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Settings</span>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Profile &amp; Identity</h1>
+        </div>
       </div>
 
       <form action={updateProfile} className="space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <h3 className="text-lg font-medium text-amber-500 border-b border-white/10 pb-2">Identity</h3>
+          
+          {/* Left Column: Identity */}
+          <div className="space-y-6 p-6 rounded-2xl bg-zinc-900/60 border border-white/10">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-white font-bold pb-2 border-b border-white/5 flex items-center gap-2">
+              <User size={16} className="text-emerald-400" />
+              <span>Identity &amp; Bio</span>
+            </h3>
             
             <div className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 flex items-center gap-2">
-                  <User size={16} />
+              <div className="space-y-1.5">
+                <label htmlFor="input-name" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
                   Full Name
                 </label>
                 <input 
+                  id="input-name"
                   name="name" 
-                  defaultValue={profile.name} 
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  defaultValue={activeProfile.name} 
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 flex items-center gap-2">
-                  <BriefcaseBusiness size={16} />
-                  Role / Title
+              <div className="space-y-1.5">
+                <label htmlFor="input-role" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Role / Positioning
                 </label>
                 <input 
+                  id="input-role"
                   name="role" 
-                  defaultValue={profile.role} 
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  defaultValue={activeProfile.role} 
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 flex items-center gap-2">
-                  <Code2 size={16} />
-                  Bio
+              <div className="space-y-1.5">
+                <label htmlFor="input-bio" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Short Bio (About Glimpse)
                 </label>
                 <textarea 
+                  id="input-bio"
                   name="bio" 
-                  defaultValue={profile.bio} 
+                  defaultValue={activeProfile.bio} 
                   rows={4}
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all resize-none font-mono text-sm"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="input-location" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Location
+                </label>
+                <input 
+                  id="input-location"
+                  name="location" 
+                  defaultValue={activeProfile.location || "Chennai, Tamil Nadu, India"} 
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="input-availability" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Availability Status Line
+                </label>
+                <input 
+                  id="input-availability"
+                  name="availability" 
+                  defaultValue={activeProfile.availability || "Open to internships, collaborations, and interesting software projects."} 
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h3 className="text-lg font-medium text-amber-500 border-b border-white/10 pb-2">Socials & Contact</h3>
+          {/* Right Column: Socials & Links */}
+          <div className="space-y-6 p-6 rounded-2xl bg-zinc-900/60 border border-white/10">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-white font-bold pb-2 border-b border-white/5 flex items-center gap-2">
+              <Mail size={16} className="text-emerald-400" />
+              <span>Contact &amp; Social Links</span>
+            </h3>
             
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span
-                  role="img"
-                  aria-label="GitHub"
-                  className="h-[18px] w-[18px] bg-contain bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url(https://img.icons8.com/ios-filled/50/6b7280/github.png)" }}
-                />
+              <div className="space-y-1.5">
+                <label htmlFor="input-email" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Primary Contact Email
+                </label>
                 <input 
-                  name="github" 
-                  defaultValue={profile.github || ""} 
-                  placeholder="GitHub URL"
-                  className="flex-1 px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-                />
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span
-                  role="img"
-                  aria-label="LinkedIn"
-                  className="h-[18px] w-[18px] bg-contain bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url(https://img.icons8.com/ios-filled/50/6b7280/linkedin.png)" }}
-                />
-                <input 
-                  name="linkedin" 
-                  defaultValue={profile.linkedin || ""} 
-                  placeholder="LinkedIn URL"
-                  className="flex-1 px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-                />
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span
-                  role="img"
-                  aria-label="X / Twitter"
-                  className="h-[18px] w-[18px] bg-contain bg-center bg-no-repeat"
-                  style={{ backgroundImage: "url(https://img.icons8.com/ios-filled/50/6b7280/twitter.png)" }}
-                />
-                <input 
-                  name="twitter" 
-                  defaultValue={profile.twitter || ""} 
-                  placeholder="X / Twitter URL"
-                  className="flex-1 px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-                />
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Mail size={18} className="text-gray-500" />
-                <input 
+                  id="input-email"
                   name="email" 
-                  defaultValue={profile.email || ""} 
-                  placeholder="Email Address"
-                  className="flex-1 px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  defaultValue={activeProfile.email || "khanaarizkhan008@gmail.com"} 
+                  placeholder="khanaarizkhan008@gmail.com"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2 mt-4">
-                <label className="text-sm text-gray-400 flex items-center gap-2">
-                  <ImageIcon size={16} />
-                  Profile Image URL
+              <div className="space-y-1.5">
+                <label htmlFor="input-github" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  GitHub Profile URL
                 </label>
                 <input 
-                  name="profileImage" 
-                  defaultValue={profile.profileImage || ""} 
-                  placeholder="https://... or /avatar.jpg"
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  id="input-github"
+                  name="github" 
+                  defaultValue={activeProfile.github || ""} 
+                  placeholder="https://github.com/khanaarizkhan008-spec"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 block">
-                  Location Display (Hero &amp; Badges)
+              <div className="space-y-1.5">
+                <label htmlFor="input-linkedin" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  LinkedIn Profile URL
                 </label>
                 <input 
-                  name="location" 
-                  defaultValue={profile.location || "India • Available Worldwide"} 
-                  placeholder="e.g. India • Available Worldwide"
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  id="input-linkedin"
+                  name="linkedin" 
+                  defaultValue={activeProfile.linkedin || ""} 
+                  placeholder="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 block">
-                  Availability Status Badge
+              <div className="space-y-1.5">
+                <label htmlFor="input-twitter" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  X / Twitter Profile URL
                 </label>
                 <input 
-                  name="availability" 
-                  defaultValue={profile.availability || "AVAILABLE FOR HIRE & FREELANCE"} 
-                  placeholder="e.g. AVAILABLE FOR HIRE & FREELANCE"
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  id="input-twitter"
+                  name="twitter" 
+                  defaultValue={activeProfile.twitter || ""} 
+                  placeholder="https://x.com/rizz-khan"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm text-gray-400 block">
-                  Resume / CV Link (URL)
+              <div className="space-y-1.5">
+                <label htmlFor="input-resume" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  Resume / CV URL (Optional)
                 </label>
                 <input 
+                  id="input-resume"
                   name="resumeUrl" 
-                  defaultValue={profile.resumeUrl || ""} 
-                  placeholder="e.g. https://drive.google.com/... or /resume.pdf"
-                  className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
+                  defaultValue={activeProfile.resumeUrl || ""} 
+                  placeholder="https://... or /resume.pdf"
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all font-mono text-sm"
                 />
               </div>
             </div>
           </div>
+
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-lg font-medium text-amber-500 border-b border-white/10 pb-2">Stats Row</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <label className="text-sm text-gray-400 flex items-center gap-2">
-                <CalendarDays size={16} />
-                Years Building
-              </label>
-              <input 
-                name="yearsBuilding" 
-                type="number"
-                defaultValue={profile.yearsBuilding} 
-                className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm text-gray-400 flex items-center gap-2">
-                <Rocket size={16} />
-                Projects Shipped
-              </label>
-              <input 
-                name="projectsShipped" 
-                type="number"
-                defaultValue={profile.projectsShipped} 
-                className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm text-gray-400 flex items-center gap-2">
-                <Trophy size={16} />
-                Hackathons Entered
-              </label>
-              <input 
-                name="hackathonsEntered" 
-                type="number"
-                defaultValue={profile.hackathonsEntered} 
-                className="w-full px-4 py-2 rounded-lg bg-[#111] border border-white/10 text-white outline-none focus:border-amber-500 transition-all"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex justify-end pt-6">
+        <div className="flex justify-end pt-4">
           <button
             type="submit"
-            className="px-8 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-black font-bold transition-all shadow-lg shadow-amber-500/20"
+            className="px-6 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs font-mono uppercase tracking-wider transition-all shadow-md cursor-pointer"
           >
-            Save Profile
+            Save Profile Settings
           </button>
         </div>
       </form>

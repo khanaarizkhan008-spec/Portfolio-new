@@ -6,20 +6,20 @@ import { redirect } from "next/navigation";
 
 export async function updateProfile(formData: FormData) {
   const data = {
-    name: formData.get("name") as string,
-    role: formData.get("role") as string,
-    bio: formData.get("bio") as string,
-    profileImage: formData.get("profileImage") as string,
-    github: formData.get("github") as string,
-    linkedin: formData.get("linkedin") as string,
-    twitter: formData.get("twitter") as string,
-    email: formData.get("email") as string,
-    location: (formData.get("location") as string) || "India • Available Worldwide",
-    availability: (formData.get("availability") as string) || "AVAILABLE FOR HIRE & FREELANCE",
+    name: (formData.get("name") as string) || "Mohammad Aariz Khan",
+    role: (formData.get("role") as string) || "Computer Science Student · AI/ML & Full-Stack Development",
+    bio: (formData.get("bio") as string) || "",
+    profileImage: (formData.get("profileImage") as string) || "",
+    github: (formData.get("github") as string) || "",
+    linkedin: (formData.get("linkedin") as string) || "",
+    twitter: (formData.get("twitter") as string) || "",
+    email: (formData.get("email") as string) || "khanaarizkhan008@gmail.com",
+    location: (formData.get("location") as string) || "Chennai, Tamil Nadu, India",
+    availability: (formData.get("availability") as string) || "Open to internships, collaborations, and interesting software projects.",
     resumeUrl: (formData.get("resumeUrl") as string) || "",
-    yearsBuilding: parseInt(formData.get("yearsBuilding") as string) || 0,
-    projectsShipped: parseInt(formData.get("projectsShipped") as string) || 0,
-    hackathonsEntered: parseInt(formData.get("hackathonsEntered") as string) || 0,
+    yearsBuilding: 0,
+    projectsShipped: 3,
+    hackathonsEntered: 0,
   };
 
   await prisma.profile.upsert({
@@ -29,6 +29,7 @@ export async function updateProfile(formData: FormData) {
   });
 
   revalidatePath("/");
+  revalidatePath("/about");
   revalidatePath("/contact");
   revalidatePath("/admin/dashboard/profile");
   redirect("/admin/dashboard/profile");
