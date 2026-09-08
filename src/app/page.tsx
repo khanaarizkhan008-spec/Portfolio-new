@@ -1,559 +1,634 @@
-import { prisma } from "@/lib/prisma";
+import React from "react";
 import Link from "next/link";
 import { 
-  ArrowDown, 
   ArrowRight, 
   MapPin, 
-  Sparkles, 
-  Calendar, 
-  Star, 
-  Cpu, 
-  Award,
-  Layers,
+  FileText, 
+  GraduationCap, 
+  Award, 
+  ExternalLink, 
+  Calendar,
   CheckCircle2,
-  Terminal,
-  Mail
+  Code2,
+  Layers,
+  Sparkles,
+  BookOpen
 } from "lucide-react";
-import { StickyCard002 } from "@/components/StickyCardProjects";
-import MagneticButton from "@/components/MagneticButton";
-import ScrollReveal from "@/components/ScrollReveal";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
-import IntroMarquee from "@/components/IntroMarquee";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import ProjectCard, { ProjectData } from "@/components/ProjectCard";
 import ContactForm from "@/components/ContactForm";
-import { FileText } from "lucide-react";
-import RollingNumber from "@/components/RollingNumber";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
-  const profile = await prisma.profile.findUnique({
-    where: { id: "profile-1" },
-  });
+export default function Home() {
+  // 1. Projects Data (Strictly authentic projects)
+  const projects: ProjectData[] = [
+    {
+      id: "nyaya",
+      title: "Nyaya",
+      shortDescription: "A legal information assistant designed to help people understand where to start when dealing with an Indian legal issue.",
+      detailedDescription: "I built a Next.js interface, connected the Groq and FastAPI services, and added a retrieval layer for legal information. The main challenge was making the answers useful without presenting them as professional legal advice, so the product includes clear disclaimers and a constrained response flow.",
+      role: "Frontend architecture, API integration, and retrieval layer setup.",
+      technicalChallenge: "Structuring reliable retrieval and guardrails so users receive structured legal context without presenting outputs as binding legal counsel.",
+      learnings: "Disclaimers and system prompts need to be baked directly into the interaction design, not just appended as fine print. Keeping responses grounded requires tight context scoping.",
+      technologies: ["Next.js", "FastAPI", "Groq", "RAG"],
+      status: "Live prototype",
+      liveUrl: "https://nyaya-frontend-gules.vercel.app/",
+      disclaimer: "This is an educational and informational prototype, not a substitute for professional legal advice.",
+    },
+    {
+      id: "freeverse-ai",
+      title: "FreeVerse AI",
+      shortDescription: "A multi-model chat interface that lets users experiment with several free and low-cost AI model providers in one place.",
+      detailedDescription: "I built a chatbot interface focused on experimenting with different model providers and simplifying the experience of switching between them.",
+      role: "Interface design, multi-model API orchestration, and provider switching logic.",
+      technicalChallenge: "Normalizing differing provider response schemas and handling token rate limits gracefully across providers.",
+      learnings: "Model APIs vary considerably in latency, parameter formats, and error codes. Abstracting provider calls behind unified adapter functions made UI switching immediate.",
+      technologies: ["Next.js", "OpenRouter", "REST APIs", "Render"],
+      status: "Live prototype",
+      liveUrl: "https://freeverse-ai.onrender.com/",
+      disclaimer: "Provider availability and token limits depend on current upstream provider terms and quotas.",
+    },
+    {
+      id: "truthlens",
+      title: "TruthLens",
+      shortDescription: "A fact-checking workflow that combines search results and AI-assisted claim analysis.",
+      detailedDescription: "The application lets users submit articles, claims, or news snippets and receive a structured analysis supported by web search. Clearly explain that the tool is an experimental assistant and does not guarantee that every conclusion is correct.",
+      role: "End-to-end prototype build, SerpAPI query pipeline, and claim breakdown formatting.",
+      technicalChallenge: "Synthesizing live search results with LLM reasoning to evaluate claims while making experimental limitations explicit.",
+      learnings: "Evaluating veracity is nuanced; search snippets alone are not ground truth. Presenting source links alongside confidence caveats is crucial for user trust.",
+      technologies: ["Next.js", "React", "SerpAPI", "Groq API"],
+      status: "Live prototype",
+      liveUrl: "https://truth-lens-lyart-kappa.vercel.app/",
+      disclaimer: "Experimental assistant tool; does not guarantee that every conclusion is correct. Always verify with primary sources.",
+    },
+  ];
 
-  const projects = await prisma.project.findMany({
-    orderBy: [{ featured: "desc" }, { order: "asc" }],
-    take: 6,
-  });
+  // 2. How I Work Steps
+  const workflowSteps = [
+    {
+      step: "01",
+      title: "Start with a real problem",
+      description: "I try to understand who the product is for and what makes the problem difficult.",
+    },
+    {
+      step: "02",
+      title: "Build a small usable version",
+      description: "I focus on a working flow before adding unnecessary complexity.",
+    },
+    {
+      step: "03",
+      title: "Test the rough parts",
+      description: "I look for confusing interactions, unreliable outputs, and technical bottlenecks.",
+    },
+    {
+      step: "04",
+      title: "Document what I learn",
+      description: "I try to record both what worked and what I would change next time.",
+    },
+  ];
 
-  const experiences = await prisma.experience.findMany({
-    orderBy: { order: "asc" },
-  });
+  // 3. Technical Toolbox Groups
+  const toolboxGroups = [
+    {
+      title: "I use regularly",
+      skills: ["TypeScript", "Next.js", "React", "JavaScript", "REST APIs", "Git", "Vercel"],
+      highlight: true,
+    },
+    {
+      title: "I have worked with",
+      skills: ["Python", "FastAPI", "Express", "MongoDB", "SQLite", "Groq", "OpenRouter", "SerpAPI", "LangChain", "RAG systems"],
+      highlight: false,
+    },
+    {
+      title: "Currently exploring",
+      skills: ["AI/ML systems", "Data science", "Reliable evaluation for AI applications", "Distributed systems", "WebSocket architecture", "Cloud infrastructure"],
+      highlight: false,
+    },
+  ];
 
-  const certifications = await prisma.certification.findMany({
-    orderBy: { order: "asc" },
-  });
-
-  const skills = await prisma.skill.findMany({
-    orderBy: { order: "asc" },
-  });
-
-  const starredAchievements = await prisma.post.findMany({
-    where: { published: true, featured: true },
-    orderBy: { createdAt: "desc" },
-    take: 3,
-  });
-
-  const recentPosts = await prisma.post.findMany({
-    where: { published: true },
-    orderBy: { createdAt: "desc" },
-    take: 3,
-  });
-
-  // Transform projects for StickyCard component
-  const projectCards = projects.map((p) => ({
-    id: p.id,
-    title: p.title,
-    description: p.description,
-    tags: p.tags,
-    image: p.coverImage || "/placeholder-project.jpg",
-    liveUrl: p.liveUrl || undefined,
-    githubUrl: p.githubUrl || undefined,
-  }));
-
-  const activeProfile = profile || {
-    name: "Mohammad Aariz Khan",
-    role: "Full-Stack Software Engineer & AI Builder",
-    bio: "Obsessed with creating high-performance software, autonomous AI systems, and elegant digital products. 3+ years building and shipping across modern stacks.",
-    profileImage: "/avatar.jpg",
-    github: "https://github.com/khanaarizkhan008-spec",
-    linkedin: "https://linkedin.com/in/rizz-khan",
-    twitter: "https://x.com/rizz-khan",
-    email: "khanaarizkhan008@gmail.com",
-    location: "India • Available Worldwide",
-    availability: "AVAILABLE FOR HIRE & FREELANCE",
-    resumeUrl: "",
-    yearsBuilding: 3,
-    projectsShipped: 15,
-    hackathonsEntered: 10,
-  };
-
-  const nameParts = (activeProfile.name || "Mohammad Aariz Khan").trim().split(" ");
-  const firstName = nameParts[0] || "Mohammad";
-  const lastName = nameParts.slice(1).join(" ") || "Aariz Khan";
+  // 4. Build Notes (Genuine project reflections)
+  const buildNotes = [
+    {
+      id: "note-1",
+      title: "What I learned while building Nyaya",
+      date: "July 2025",
+      excerpt: "Building a retrieval pipeline for Indian legal information taught me why disclaimer design and strict prompt bounding are just as critical as embedding similarity.",
+      category: "RAG & UX Design",
+      readTime: "4 min read",
+      slug: "what-i-learned-building-nyaya",
+    },
+    {
+      id: "note-2",
+      title: "Designing disclaimers for experimental AI applications",
+      date: "August 2025",
+      excerpt: "Why honest UX caveats and traceable sources build more long-term credibility than claiming autonomous perfection in AI prototypes.",
+      category: "AI Ethics & Interface",
+      readTime: "5 min read",
+      slug: "designing-disclaimers-ai-tools",
+    },
+    {
+      id: "note-3",
+      title: "Orchestrating multi-model providers with FreeVerse AI",
+      date: "September 2025",
+      excerpt: "Handling differing response schemas, stream payloads, and fluctuating rate limits across budget and open-weights model providers.",
+      category: "Full-Stack API Integration",
+      readTime: "4 min read",
+      slug: "orchestrating-multi-model-providers",
+    },
+  ];
 
   return (
-    <>
-      <IntroMarquee name={activeProfile.name} role={activeProfile.role} />
-      <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-20 sm:pt-28 pb-24 selection:bg-white/20 selection:text-white overflow-x-hidden">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-24 sm:space-y-32 lg:space-y-40">
+    <main className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-emerald-500/20 selection:text-emerald-200">
+      
+      {/* Container with max content width of ~1150px */}
+      <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 space-y-20 sm:space-y-28">
         
         {/* ======================================================= */}
-        {/* 1. HERO SECTION (EXPANSIVE FULL SCREEN VIEWPORT) */}
+        {/* 1. HERO SECTION */}
         {/* ======================================================= */}
-        <ScrollReveal>
-          <section id="hero" className="min-h-[75vh] sm:min-h-[82vh] flex flex-col justify-center space-y-8 sm:space-y-10 pt-2 sm:pt-4">
+        <section id="hero" className="space-y-8 pt-4 sm:pt-8 scroll-mt-28">
+          
+          {/* Eyebrow & Status Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+            <span className="text-emerald-400 font-semibold tracking-wider uppercase">
+              COMPUTER SCIENCE STUDENT · AI/ML · FULL-STACK DEVELOPMENT
+            </span>
+            <div className="inline-flex items-center gap-2 text-zinc-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span>Open to internships &amp; collaborations</span>
+            </div>
+          </div>
+
+          {/* Main Name & Headline */}
+          <div className="space-y-3">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight">
+              Mohammad Aariz Khan
+            </h1>
+            <p className="text-xl sm:text-2xl md:text-3xl font-medium text-zinc-300 leading-snug max-w-3xl">
+              Building practical software around complicated problems.
+            </p>
+          </div>
+
+          {/* Bio Description */}
+          <div className="max-w-2xl">
+            <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+              I’m a Computer Science student based in Chennai, India, focused on AI/ML, data science, and full-stack development. I build web applications and AI tools that make complex information easier to understand and use.
+            </p>
+          </div>
+
+          {/* CTAs & Social Links Row */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             
-            {/* Live Availability Badge & Location */}
-            <div className="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 sm:gap-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-mono font-semibold">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="truncate">{activeProfile.availability || "AVAILABLE FOR HIRE & FREELANCE"}</span>
-              </div>
+            <a
+              href="#work"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wider uppercase flex items-center gap-2 transition-colors shadow-sm"
+            >
+              <span>View my work</span>
+              <ArrowRight size={14} />
+            </a>
 
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-zinc-400 bg-zinc-900/90 px-3.5 py-1.5 rounded-xl border border-white/10">
-                <MapPin size={14} className="text-zinc-400 shrink-0" />
-                <span className="truncate">{activeProfile.location || "India • Available Worldwide"}</span>
-              </div>
-            </div>
+            <a
+              href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium text-xs tracking-wider uppercase border border-white/10 transition-colors flex items-center gap-2"
+            >
+              <LinkedinIcon size={14} />
+              <span>Connect on LinkedIn</span>
+            </a>
 
-            {/* Massive Responsive Two-Tone Typography */}
-            <div className="space-y-0.5 sm:space-y-1">
-              <h1 className="text-4xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] 2xl:text-[11.5rem] font-black tracking-tight text-white uppercase leading-[0.9] break-words">
-                {firstName}
-              </h1>
-              <h1 className="text-4xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] 2xl:text-[11.5rem] font-black tracking-tight text-zinc-700 uppercase leading-[0.9] select-none break-words">
-                {lastName}
-              </h1>
-            </div>
+            <a
+              href="mailto:khanaarizkhan008@gmail.com?subject=Resume%20Request%20-%20Mohammad%20Aariz%20Khan"
+              className="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white font-mono text-xs tracking-wider uppercase border border-white/10 transition-colors flex items-center gap-2"
+            >
+              <FileText size={14} />
+              <span>Download resume</span>
+            </a>
 
-            {/* Role & Expanded Bio */}
-            <div className="space-y-3 sm:space-y-4 max-w-5xl">
-              <p className="text-xs sm:text-base md:text-lg font-mono uppercase text-zinc-400 tracking-wider">
-                {activeProfile.role}
-              </p>
-              <p className="text-base sm:text-xl md:text-2xl lg:text-3xl text-zinc-300 font-normal leading-relaxed">
-                {activeProfile.bio || "Passionate about creating intuitive and engaging user experiences. Specialize in transforming ideas into beautifully crafted products."}
-              </p>
-            </div>
-
-            {/* Action Buttons & Social Links Row */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+            {/* Social Icons */}
+            <div className="flex items-center gap-2 sm:ml-auto pt-2 sm:pt-0">
               <a
-                href="#projects"
-                className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-xl"
+                href="https://github.com/khanaarizkhan008-spec"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub"
+                className="p-2.5 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 hover:border-white/25 transition-all"
               >
-                <span>Explore Featured Work</span>
-                <ArrowDown size={16} />
+                <GithubIcon size={16} />
               </a>
-
               <a
-                href="#contact"
-                className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm tracking-wider uppercase border border-white/15 transition-all duration-200 flex items-center justify-center gap-2"
+                href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
+                className="p-2.5 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 hover:border-white/25 transition-all"
               >
-                <span>Let's Talk</span>
-                <Sparkles size={16} />
+                <LinkedinIcon size={16} />
               </a>
-
               <a
-                href={activeProfile.resumeUrl || `mailto:${activeProfile.email}?subject=Resume%20Request%20-%20${encodeURIComponent(activeProfile.name)}`}
-                target={activeProfile.resumeUrl ? "_blank" : undefined}
-                rel={activeProfile.resumeUrl ? "noopener noreferrer" : undefined}
-                className="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white font-mono font-bold text-xs sm:text-sm tracking-wider uppercase border border-white/10 transition-all duration-200 flex items-center justify-center gap-2"
+                href="https://x.com/rizz-khan"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter / X Profile"
+                title="Twitter / X"
+                className="p-2.5 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 hover:border-white/25 transition-all"
               >
-                <FileText size={15} />
-                <span>Resume / CV</span>
+                <TwitterIcon size={16} />
               </a>
-
-              {/* Social Icons Bar */}
-              <div className="flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3 sm:ml-auto pt-2 sm:pt-0">
-                {activeProfile.github && (
-                  <MagneticButton>
-                    <a
-                      href={activeProfile.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub Profile"
-                      className="p-3 sm:p-3.5 rounded-2xl bg-zinc-900 text-zinc-300 hover:bg-white hover:text-zinc-950 border border-white/10 transition-all block"
-                    >
-                      <GithubIcon size={18} />
-                    </a>
-                  </MagneticButton>
-                )}
-                {activeProfile.linkedin && (
-                  <MagneticButton>
-                    <a
-                      href={activeProfile.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn Profile"
-                      className="p-3 sm:p-3.5 rounded-2xl bg-zinc-900 text-zinc-300 hover:bg-white hover:text-zinc-950 border border-white/10 transition-all block"
-                    >
-                      <LinkedinIcon size={18} />
-                    </a>
-                  </MagneticButton>
-                )}
-                {activeProfile.twitter && (
-                  <MagneticButton>
-                    <a
-                      href={activeProfile.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Twitter Profile"
-                      className="p-3 sm:p-3.5 rounded-2xl bg-zinc-900 text-zinc-300 hover:bg-white hover:text-zinc-950 border border-white/10 transition-all block"
-                    >
-                      <TwitterIcon size={18} />
-                    </a>
-                  </MagneticButton>
-                )}
-                {activeProfile.email && (
-                  <MagneticButton>
-                    <a
-                      href={`mailto:${activeProfile.email}`}
-                      aria-label="Send Email"
-                      className="p-3 sm:p-3.5 rounded-2xl bg-zinc-900 text-zinc-300 hover:bg-white hover:text-zinc-950 border border-white/10 transition-all block"
-                    >
-                      <Mail size={18} />
-                    </a>
-                  </MagneticButton>
-                )}
-              </div>
             </div>
 
-            {/* Stats Row (Horizontal Counters Across All Viewports) */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-6 pt-6 sm:pt-10 border-t border-white/10">
-              <div className="space-y-0.5 sm:space-y-1">
-                <p className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight">
-                  +<RollingNumber value={activeProfile.yearsBuilding || 0} />
-                </p>
-                <p className="text-[9px] xs:text-[11px] sm:text-sm font-semibold tracking-wider text-zinc-500 uppercase font-mono truncate">
-                  YEARS BUILDING
-                </p>
+          </div>
+
+          {/* Compact Information Row */}
+          <div className="pt-6 border-t border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-zinc-400">
+              <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-white/5 flex items-center gap-2.5">
+                <MapPin size={15} className="text-emerald-400 shrink-0" />
+                <span>Chennai, India</span>
               </div>
-              <div className="space-y-0.5 sm:space-y-1">
-                <p className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight">
-                  +<RollingNumber value={activeProfile.projectsShipped || 0} />
-                </p>
-                <p className="text-[9px] xs:text-[11px] sm:text-sm font-semibold tracking-wider text-zinc-500 uppercase font-mono truncate">
-                  PROJECTS SHIPPED
-                </p>
+              <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-white/5 flex items-center gap-2.5">
+                <Code2 size={15} className="text-emerald-400 shrink-0" />
+                <span>AI/ML and Data Science</span>
               </div>
-              <div className="space-y-0.5 sm:space-y-1">
-                <p className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight">
-                  +<RollingNumber value={activeProfile.hackathonsEntered > 0 ? activeProfile.hackathonsEntered : 10} />
-                </p>
-                <p className="text-[9px] xs:text-[11px] sm:text-sm font-semibold tracking-wider text-zinc-500 uppercase font-mono truncate">
-                  HACKATHONS &amp; AWARDS
-                </p>
+              <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-white/5 flex items-center gap-2.5">
+                <Sparkles size={15} className="text-emerald-400 shrink-0" />
+                <span>Open to opportunities</span>
               </div>
             </div>
+          </div>
 
-          </section>
-        </ScrollReveal>
+        </section>
 
         {/* ======================================================= */}
-        {/* 2. FEATURED ACHIEVEMENTS SECTION */}
+        {/* 2. SELECTED WORK SECTION */}
         {/* ======================================================= */}
-        {starredAchievements.length > 0 && (
-          <ScrollReveal delay={0.1}>
-            <section id="achievements" className="space-y-8 sm:space-y-10 scroll-mt-24">
-              <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-zinc-300 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                    <Star size={13} className="fill-white text-white" /> Key Highlight
-                  </div>
-                  <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                    KEY
-                  </h2>
-                  <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                    ACHIEVEMENTS
-                  </h2>
+        <section id="work" className="space-y-8 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Portfolio &amp; Builds
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Selected work
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+              These are the products I’ve spent the most time building, breaking, and improving. Some are polished prototypes; others are experiments that taught me something important.
+            </p>
+          </div>
+
+          {/* Project Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {projects.map((proj) => (
+              <ProjectCard key={proj.id} project={proj} />
+            ))}
+          </div>
+
+        </section>
+
+        {/* ======================================================= */}
+        {/* 3. ABOUT SECTION */}
+        {/* ======================================================= */}
+        <section id="about" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Background
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              About me
+            </h2>
+          </div>
+
+          <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/60 border border-white/10 space-y-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
+            <p>
+              I’m Mohammad Aariz Khan, a Computer Science student based in Chennai, India. My current focus is AI/ML, data science, and full-stack product development.
+            </p>
+            <p>
+              I learn best by building. My recent projects explore legal information, misinformation analysis, and multi-model AI applications. I enjoy taking a complicated problem, reducing it to a usable first version, and then improving the parts that do not work.
+            </p>
+            <p className="text-zinc-200 font-medium">
+              I’m currently open to internships, collaborations, and opportunities where I can learn from experienced engineers while contributing to real products.
+            </p>
+          </div>
+
+        </section>
+
+        {/* ======================================================= */}
+        {/* 4. HOW I WORK SECTION */}
+        {/* ======================================================= */}
+        <section id="how-i-work" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Engineering Mindset
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              How I work
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {workflowSteps.map((step) => (
+              <div
+                key={step.step}
+                className="p-6 rounded-2xl bg-zinc-900/50 border border-white/10 space-y-2 hover:border-white/20 transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-emerald-400">
+                    {step.step}
+                  </span>
+                  <h3 className="text-base font-bold text-white">
+                    {step.title}
+                  </h3>
                 </div>
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  {step.description}
+                </p>
               </div>
+            ))}
+          </div>
 
-              <div className="space-y-6">
-                {starredAchievements.map((achievement) => (
-                  <Link
-                    key={achievement.id}
-                    href={`/blog/${achievement.slug}`}
-                    className="group block p-6 sm:p-8 md:p-10 rounded-3xl bg-zinc-900/60 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-2xl relative overflow-hidden"
-                  >
-                    <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center justify-between">
-                      {achievement.coverImage && (
-                        <div className="w-full md:w-80 h-48 sm:h-56 rounded-2xl overflow-hidden bg-zinc-800 shrink-0 border border-white/10 relative">
-                          <img
-                            src={achievement.coverImage}
-                            alt={achievement.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                          <div className="absolute top-3 left-3 bg-white text-zinc-950 px-3 py-1 rounded-full text-xs font-black flex items-center gap-1 shadow-lg font-mono">
-                            <Star size={12} className="fill-zinc-950 text-zinc-950" /> FEATURED
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="space-y-3 sm:space-y-4 flex-1 min-w-0">
-                        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-400 uppercase tracking-wider font-mono">
-                          <Calendar size={14} />
-                          {new Date(achievement.createdAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </div>
-
-                        <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-white group-hover:text-zinc-300 transition-colors">
-                          {achievement.title}
-                        </h3>
-
-                        <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed line-clamp-2">
-                          {achievement.excerpt}
-                        </p>
-
-                        <div className="flex items-center gap-2 text-xs sm:text-sm md:text-base font-bold text-white pt-1 group-hover:translate-x-1 transition-transform">
-                          Read Achievement Breakdown <ArrowRight size={16} />
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          </ScrollReveal>
-        )}
+        </section>
 
         {/* ======================================================= */}
-        {/* 3. RECENT PROJECTS SECTION */}
+        {/* 5. EDUCATION AND CERTIFICATION */}
         {/* ======================================================= */}
-        <ScrollReveal delay={0.1}>
-          <section id="projects" className="space-y-8 sm:space-y-10 scroll-mt-24">
-            <div className="space-y-1">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                RECENT
-              </h2>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                PROJECTS
-              </h2>
-            </div>
+        <section id="education" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Academics &amp; Credentials
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Education and learning
+            </h2>
+          </div>
 
-            <div className="w-full">
-              <StickyCard002 cards={projectCards} />
-            </div>
-
-            <div className="pt-2 sm:pt-4">
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white/5 hover:bg-white hover:text-zinc-950 text-zinc-300 font-semibold text-xs sm:text-base transition-all duration-200 border border-white/10 hover:border-white group"
-              >
-                View All Projects 
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* ======================================================= */}
-        {/* 4. WORK & STUDY EXPERIENCE TIMELINE */}
-        {/* ======================================================= */}
-        <ScrollReveal delay={0.1}>
-          <section id="experience" className="space-y-8 sm:space-y-10 scroll-mt-24">
-            <div className="space-y-1">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                WORK &amp;
-              </h2>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                STUDY EXPERIENCE
-              </h2>
-            </div>
-
-            <ExperienceTimeline workExperiences={experiences} />
-
-            {/* Certifications Sub-section */}
-            {certifications.length > 0 && (
-              <div className="space-y-6 pt-6 sm:pt-8 border-t border-white/10">
-                <h3 className="text-2xl sm:text-3xl font-bold text-white uppercase tracking-tight">
-                  Certifications &amp; Accreditations
+          <div className="space-y-4">
+            
+            {/* Degree Entry 1: NIAT */}
+            <div className="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <GraduationCap size={16} className="text-emerald-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Undergraduate Degree</span>
+                </div>
+                <h3 className="text-lg font-bold text-white">
+                  B.Tech — Computer Science, AI/ML and Data Science
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {certifications.map((cert) => (
-                    <div
-                      key={cert.id}
-                      className="p-5 sm:p-6 rounded-2xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-200 flex items-start gap-3.5 sm:gap-4 group"
-                    >
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/5 border border-white/10 text-zinc-200 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <Award size={20} />
-                      </div>
-                      <div className="space-y-1 min-w-0 flex-1">
-                        <p className="text-sm sm:text-base font-bold text-white group-hover:text-zinc-200 transition-colors truncate">
-                          {cert.title}
-                        </p>
-                        <p className="text-xs sm:text-sm font-semibold text-zinc-400 font-mono">{cert.issuer}</p>
-                        <p className="text-[11px] sm:text-xs text-zinc-500 font-mono">
-                          Issued {new Date(cert.issueDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
+                <p className="text-sm text-zinc-300 font-medium">
+                  NxtWave Institute of Advanced Technologies — NIAT
+                </p>
+                <p className="text-xs text-zinc-400 font-mono">Chennai, India</p>
+              </div>
+              <span className="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 self-start">
+                2025–2029
+              </span>
+            </div>
+
+            {/* Degree Entry 2: B.S. Abdur Rahman Crescent Institute */}
+            <div className="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <GraduationCap size={16} className="text-emerald-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Undergraduate Degree</span>
+                </div>
+                <h3 className="text-lg font-bold text-white">
+                  B.Tech — Computer Science, AI/ML and Data Science
+                </h3>
+                <p className="text-sm text-zinc-300 font-medium">
+                  B.S. Abdur Rahman Crescent Institute of Science and Technology
+                </p>
+              </div>
+              <span className="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 self-start">
+                2025–2029
+              </span>
+            </div>
+
+            {/* Senior Secondary */}
+            <div className="p-6 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <GraduationCap size={16} className="text-zinc-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">Senior Secondary / High School</span>
+                </div>
+                <h3 className="text-lg font-bold text-white">
+                  Senior Secondary / PUC
+                </h3>
+                <p className="text-sm text-zinc-300 font-medium">
+                  Hosur Public School
+                </p>
+              </div>
+              <span className="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 self-start">
+                2023–2025
+              </span>
+            </div>
+
+            {/* Certification Card */}
+            <div className="p-6 rounded-2xl bg-zinc-900/70 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Award size={16} className="text-emerald-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                    Verified Certification
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white">
+                  AI Tools Workshop
+                </h3>
+                <p className="text-xs text-zinc-400 font-mono">
+                  United Latino Students Association • June 2025
+                </p>
+                <p className="text-xs text-zinc-300 max-w-xl leading-relaxed">
+                  Covered: AI productivity, workplace automation, AI business applications, and AI workflow optimization.
+                </p>
+              </div>
+
+              <a
+                href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd0997432705"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs font-mono flex items-center justify-center gap-2 transition-colors shrink-0"
+              >
+                <span>Verify certificate</span>
+                <ExternalLink size={13} />
+              </a>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ======================================================= */}
+        {/* 6. TECHNICAL TOOLBOX SECTION */}
+        {/* ======================================================= */}
+        <section id="toolbox" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Skills &amp; Technologies
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Technical toolbox
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+              An honest snapshot of what I work with day-to-day versus what I have experimented with or am currently exploring.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {toolboxGroups.map((group) => (
+              <div
+                key={group.title}
+                className={`p-6 rounded-2xl border flex flex-col justify-between space-y-4 ${
+                  group.highlight
+                    ? "bg-zinc-900/80 border-emerald-500/30"
+                    : "bg-zinc-900/50 border-white/10"
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-mono uppercase tracking-wider text-white font-bold">
+                      {group.title}
+                    </h3>
+                    {group.highlight && (
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5 text-xs text-zinc-300 font-mono"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            )}
+            ))}
+          </div>
 
-            <div className="pt-2">
+        </section>
+
+        {/* ======================================================= */}
+        {/* 7. BUILD NOTES / ARTICLES SECTION */}
+        {/* ======================================================= */}
+        <section id="notes" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Learnings &amp; Reflections
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Build notes
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+              Honest notes and post-mortems from building prototypes, testing AI models, and refining user flows.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {buildNotes.map((note) => (
               <Link
-                href="/experience"
-                className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white/5 hover:bg-white hover:text-zinc-950 text-zinc-300 font-semibold text-xs sm:text-base transition-all duration-200 border border-white/10 hover:border-white group"
+                key={note.id}
+                href={`/blog/${note.slug}`}
+                className="group block p-6 sm:p-7 rounded-2xl bg-zinc-900/50 border border-white/10 hover:border-white/25 hover:bg-zinc-900 transition-all"
               >
-                View Full Timeline &amp; Certifications 
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                      <span>{note.date}</span>
+                      <span>•</span>
+                      <span className="text-emerald-400">{note.category}</span>
+                      <span>•</span>
+                      <span>{note.readTime}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+                      {note.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      {note.excerpt}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1 text-xs font-mono font-semibold text-zinc-300 group-hover:text-white shrink-0 self-start sm:self-center">
+                    <span>Read note</span>
+                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
               </Link>
-            </div>
-          </section>
-        </ScrollReveal>
+            ))}
+          </div>
+
+        </section>
 
         {/* ======================================================= */}
-        {/* 5. SKILLS & TOOLS SECTION (RESPONSIVE GRID) */}
+        {/* 8. CONTACT SECTION */}
         {/* ======================================================= */}
-        <ScrollReveal delay={0.1}>
-          <section id="skills" className="space-y-8 sm:space-y-10 scroll-mt-24">
-            <div className="space-y-1">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                PREMIUM
-              </h2>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                SKILLS &amp; TOOLS
-              </h2>
-            </div>
+        <section id="contact" className="space-y-6 scroll-mt-28">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Contact
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Let&rsquo;s talk
+            </h2>
+          </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-              {skills.length > 0 ? (
-                skills.map((skill) => (
-                  <div
-                    key={skill.id}
-                    className="p-4 sm:p-5 rounded-2xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-200 flex items-center gap-3 group"
-                  >
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 text-zinc-300 flex items-center justify-center group-hover:scale-110 transition-transform border border-white/10 shrink-0">
-                      <Cpu size={18} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-bold text-white group-hover:text-zinc-200 transition-colors truncate">
-                        {skill.name}
-                      </p>
-                      <p className="text-[10px] sm:text-xs text-zinc-500 font-mono truncate">
-                        {skill.category || "Technology"}
-                      </p>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                ["Next.js", "React", "TypeScript", "Python", "TailwindCSS", "Prisma", "PostgreSQL", "Docker", "FastAPI", "Node.js"].map((name) => (
-                  <div
-                    key={name}
-                    className="p-4 sm:p-5 rounded-2xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-200 flex items-center gap-3 group"
-                  >
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 text-zinc-300 flex items-center justify-center group-hover:scale-110 transition-transform border border-white/10 shrink-0">
-                      <Cpu size={18} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-bold text-white group-hover:text-zinc-200 transition-colors truncate">
-                        {name}
-                      </p>
-                      <p className="text-[10px] sm:text-xs text-zinc-500 font-mono">Core Stack</p>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </section>
-        </ScrollReveal>
+          <ContactForm email="khanaarizkhan008@gmail.com" location="Chennai, Tamil Nadu, India" />
+
+        </section>
 
         {/* ======================================================= */}
-        {/* 6. LATEST ARTICLES SECTION */}
+        {/* 9. FOOTER */}
         {/* ======================================================= */}
-        {recentPosts.length > 0 && (
-          <ScrollReveal delay={0.1}>
-            <section id="articles" className="space-y-8 sm:space-y-10 scroll-mt-24">
-              <div className="space-y-1">
-                <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                  LATEST
-                </h2>
-                <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                  ARTICLES
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {recentPosts.map((post) => (
-                  <Link
-                    key={post.id}
-                    href={`/blog/${post.slug}`}
-                    className="group block p-6 sm:p-8 md:p-9 rounded-3xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-300"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-6">
-                      <div className="space-y-2.5 sm:space-y-3 flex-1">
-                        <p className="text-[11px] sm:text-xs font-semibold text-zinc-500 uppercase tracking-wider font-mono">
-                          {new Date(post.createdAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </p>
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-zinc-300 transition-colors">
-                          {post.title}
-                        </h3>
-                        <p className="text-sm sm:text-base text-zinc-400 line-clamp-2">
-                          {post.excerpt}
-                        </p>
-                      </div>
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/30 group-hover:bg-white/10 transition-all shrink-0 self-start sm:self-center">
-                        <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white/5 hover:bg-white hover:text-zinc-950 text-zinc-300 font-semibold text-xs sm:text-base transition-all duration-200 border border-white/10 hover:border-white group"
-                >
-                  Read All Articles 
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </section>
-          </ScrollReveal>
-        )}
-
-        {/* ======================================================= */}
-        {/* 7. CONTACT / LET'S CONNECT SECTION */}
-        {/* ======================================================= */}
-        <ScrollReveal delay={0.1}>
-          <section id="contact" className="space-y-8 sm:space-y-10 scroll-mt-24">
-            <div className="space-y-1">
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-                LET'S WORK
-              </h2>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-                TOGETHER
-              </h2>
-            </div>
-
-            <ContactForm email={activeProfile.email || "contact@rizz.dev"} />
-          </section>
-        </ScrollReveal>
-
-        {/* Footer */}
-        <footer className="pt-10 sm:pt-14 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 font-mono text-center sm:text-left">
-          <p>© {new Date().getFullYear()} {activeProfile.name}. All rights reserved.</p>
-          <p className="text-zinc-600">Built with Next.js, Tailwind &amp; Framer Motion.</p>
+        <footer className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400 text-center sm:text-left">
+          <div>
+            <p className="text-zinc-300">Mohammad Aariz Khan • Chennai, India</p>
+            <p className="text-[11px] text-zinc-400">Computer Science Student · AI/ML &amp; Full-Stack</p>
+          </div>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/khanaarizkhan008-spec"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-white transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://x.com/rizz-khan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-400 hover:text-white transition-colors"
+            >
+              X / Twitter
+            </a>
+            <a
+              href="mailto:khanaarizkhan008@gmail.com"
+              className="text-zinc-400 hover:text-white transition-colors"
+            >
+              Email
+            </a>
+          </div>
         </footer>
 
       </div>
     </main>
-    </>
   );
 }

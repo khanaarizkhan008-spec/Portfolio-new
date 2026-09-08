@@ -1,107 +1,133 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { ArrowLeft, Award, ExternalLink } from "lucide-react";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
+import { ArrowLeft, GraduationCap, Award, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Experience & Education — Mohammad Aariz Khan",
-  description: "Career timeline, study experience, hackathons, open source contributions, and engineering milestones.",
+  title: "Education & Learning — Mohammad Aariz Khan",
+  description: "Academic education and certifications of Mohammad Aariz Khan.",
 };
 
 export const dynamic = "force-dynamic";
 
-export default async function ExperiencePage() {
-  const experiences = await prisma.experience.findMany({
-    orderBy: { order: "asc" },
-  });
-
-  const certifications = await prisma.certification.findMany({
-    orderBy: { order: "asc" },
-  });
+export default function ExperiencePage() {
+  const educationEntries = [
+    {
+      id: "edu-1",
+      institution: "NxtWave Institute of Advanced Technologies — NIAT",
+      degree: "B.Tech — Computer Science, AI/ML and Data Science",
+      period: "2025–2029",
+      location: "Chennai, India",
+      notes: "Focused on core computer science foundations, AI/ML, data science, and full-stack software development.",
+    },
+    {
+      id: "edu-2",
+      institution: "B.S. Abdur Rahman Crescent Institute of Science and Technology",
+      degree: "B.Tech — Computer Science, AI/ML and Data Science",
+      period: "2025–2029",
+      location: "Chennai, India",
+      notes: "Undergraduate curriculum covering modern software engineering and computational data science.",
+    },
+    {
+      id: "edu-3",
+      institution: "Hosur Public School",
+      degree: "Senior Secondary / PUC",
+      period: "2023–2025",
+      location: "Tamil Nadu, India",
+      notes: "Senior secondary education with focus on science and mathematics.",
+    },
+  ];
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-20 sm:pt-28 pb-24 selection:bg-white/20 selection:text-white overflow-x-hidden">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-12 sm:space-y-16 min-h-[85vh] flex flex-col justify-between">
+    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-24 sm:pt-28 pb-24 selection:bg-emerald-500/20 selection:text-emerald-200">
+      <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
           >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </Link>
 
-          <div className="space-y-1 sm:space-y-2">
-            <h1 className="text-4xl xs:text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-              WORK &amp;
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Academics &amp; Learning
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+              Education and learning
             </h1>
-            <h1 className="text-4xl xs:text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-              STUDY TIMELINE
-            </h1>
-            <p className="text-base sm:text-xl md:text-2xl text-zinc-400 max-w-4xl pt-2 sm:pt-3 font-normal leading-relaxed">
-              Interactive timeline of software engineering roles, university education, hackathon achievements, and technical leadership.
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+              My current academic studies and verified learning workshops.
             </p>
           </div>
         </div>
 
-        {/* Animated Experience & Study Timeline */}
-        <ExperienceTimeline workExperiences={experiences} />
-
-        {/* Dedicated Certifications Section */}
-        <div className="space-y-8 sm:space-y-10 pt-8 sm:pt-10 border-t border-white/10">
-          <div className="space-y-1">
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white uppercase leading-none break-words">
-              CERTIFICATIONS &amp;
-            </h2>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-              ACCREDITATIONS
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            {certifications.map((cert) => (
-              <div
-                key={cert.id}
-                className="p-5 sm:p-7 rounded-3xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-300 space-y-3 sm:space-y-4 group"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/5 border border-white/10 text-zinc-200 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Award size={20} />
-                  </div>
-                  {cert.credentialUrl && (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      Verify <ExternalLink size={12} />
-                    </a>
-                  )}
+        {/* Education Cards */}
+        <div className="space-y-4">
+          {educationEntries.map((edu) => (
+            <div
+              key={edu.id}
+              className="p-6 sm:p-7 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <GraduationCap size={16} className="text-emerald-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">{edu.location}</span>
                 </div>
-
-                <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-zinc-200 transition-colors">
-                    {cert.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-zinc-400 font-mono pt-1">{cert.issuer}</p>
-                </div>
-
-                <p className="text-[11px] sm:text-xs text-zinc-500 font-mono">
-                  Issued {new Date(cert.issueDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                <h2 className="text-xl font-bold text-white">
+                  {edu.degree}
+                </h2>
+                <p className="text-sm text-zinc-300 font-medium">
+                  {edu.institution}
+                </p>
+                <p className="text-xs text-zinc-400 pt-1 leading-relaxed max-w-2xl">
+                  {edu.notes}
                 </p>
               </div>
-            ))}
+              <span className="text-xs font-mono text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/10 self-start shrink-0">
+                {edu.period}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Certification Card */}
+        <div className="p-6 sm:p-7 rounded-2xl bg-zinc-900/70 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Award size={16} className="text-emerald-400" />
+              <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                Verified Certification
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-white">
+              AI Tools Workshop
+            </h2>
+            <p className="text-xs text-zinc-400 font-mono">
+              United Latino Students Association • June 2025
+            </p>
+            <p className="text-xs text-zinc-300 max-w-xl leading-relaxed">
+              Covered: AI productivity, workplace automation, AI business applications, and AI workflow optimization.
+            </p>
           </div>
+
+          <a
+            href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd0997432705"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs font-mono flex items-center justify-center gap-2 transition-colors shrink-0"
+          >
+            <span>Verify certificate</span>
+            <ExternalLink size={13} />
+          </a>
         </div>
 
         {/* Footer */}
-        <footer className="pt-10 sm:pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 font-mono text-center sm:text-left">
+        <footer className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-600">Built with Next.js, Tailwind &amp; Framer Motion.</p>
+          <p className="text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

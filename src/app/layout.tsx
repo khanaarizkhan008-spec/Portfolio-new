@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mohammad Aariz Khan — Full-Stack Engineer & AI Developer",
-  description: "Full-stack software engineer building AI-powered tools, scalable web apps, and shipping hackathon projects.",
+  title: "Mohammad Aariz Khan — AI/ML and Full-Stack Developer",
+  description: "Computer Science student based in Chennai building practical AI/ML tools and full-stack applications with Next.js, React, Python, and modern AI APIs.",
   openGraph: {
-    title: "Mohammad Aariz Khan — Full-Stack Engineer & AI Developer",
-    description: "Full-stack software engineer building AI-powered tools, scalable web apps, and shipping hackathon projects.",
+    title: "Mohammad Aariz Khan — AI/ML and Full-Stack Developer",
+    description: "Computer Science student based in Chennai building practical AI/ML tools and full-stack applications with Next.js, React, Python, and modern AI APIs.",
     type: "website",
   },
 };

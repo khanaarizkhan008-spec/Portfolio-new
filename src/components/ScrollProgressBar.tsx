@@ -42,14 +42,14 @@ export default function ScrollProgressBar() {
         className="fixed top-0 left-0 right-0 z-[999] h-[2px] origin-left pointer-events-none"
         style={{
           scaleX,
-          background: "linear-gradient(90deg, #f59e0b 0%, #f97316 60%, #ef4444 100%)",
+          background: "linear-gradient(90deg, #10b981 0%, #34d399 100%)",
         }}
       >
         {/* Glowing travelling tip */}
         <motion.span
           className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(251,191,36,0.8) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(52,211,153,0.8) 0%, transparent 70%)",
             opacity: progress > 1 ? 1 : 0,
           }}
         />
@@ -86,8 +86,8 @@ export default function ScrollProgressBar() {
           />
           <defs>
             <linearGradient id="scrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#f97316" />
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="100%" stopColor="#34d399" />
             </linearGradient>
           </defs>
         </svg>

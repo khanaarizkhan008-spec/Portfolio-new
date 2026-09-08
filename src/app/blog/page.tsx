@@ -4,109 +4,125 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Blog — Mohammad Aariz Khan",
-  description: "Articles and insights on software engineering, AI systems, architecture, and building in public.",
+  title: "Build Notes — Mohammad Aariz Khan",
+  description: "Honest project reflections, architecture learnings, and practical takeaways from building AI and full-stack software.",
 };
 
 export const dynamic = "force-dynamic";
 
+const fallbackNotes = [
+  {
+    id: "post-1",
+    title: "What I Learned While Building Nyaya",
+    slug: "what-i-learned-building-nyaya",
+    excerpt: "Building a retrieval pipeline for Indian legal information taught me why disclaimer design and strict prompt bounding are just as critical as embedding similarity.",
+    createdAt: new Date("2025-07-20"),
+  },
+  {
+    id: "post-2",
+    title: "Designing Disclaimers for Experimental AI Applications",
+    slug: "designing-disclaimers-ai-tools",
+    excerpt: "Why honest UX caveats and traceable sources build more long-term credibility than claiming autonomous perfection in AI prototypes.",
+    createdAt: new Date("2025-08-14"),
+  },
+  {
+    id: "post-3",
+    title: "Orchestrating Multi-Model Providers with FreeVerse AI",
+    slug: "orchestrating-multi-model-providers",
+    excerpt: "Handling differing response schemas, stream payloads, and fluctuating rate limits across budget and open-weights model providers.",
+    createdAt: new Date("2025-09-02"),
+  },
+];
+
 export default async function BlogPage() {
-  const posts = await prisma.post.findMany({
-    where: { published: true },
-    orderBy: { createdAt: "desc" },
-  });
+  let posts: any[] = [];
+  try {
+    posts = await prisma.post.findMany({
+      where: { published: true },
+      orderBy: { createdAt: "desc" },
+    });
+  } catch {
+    posts = fallbackNotes;
+  }
+
+  if (!posts || posts.length === 0) {
+    posts = fallbackNotes;
+  }
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-20 sm:pt-28 pb-24 selection:bg-white/20 selection:text-white overflow-x-hidden">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 space-y-12 sm:space-y-16 min-h-[85vh] flex flex-col justify-between">
+    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-24 sm:pt-28 pb-24 selection:bg-emerald-500/20 selection:text-emerald-200">
+      <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         
         {/* Header */}
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
           >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </Link>
 
-          <div className="space-y-1 sm:space-y-2">
-            <h1 className="text-4xl xs:text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-white uppercase leading-none break-words">
-              THOUGHTS &amp;
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+              Learnings &amp; Case Notes
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+              Build notes
             </h1>
-            <h1 className="text-4xl xs:text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight text-zinc-700 uppercase leading-none select-none break-words">
-              ARTICLES
-            </h1>
-            <p className="text-base sm:text-xl md:text-2xl text-zinc-400 max-w-4xl pt-2 sm:pt-3 font-normal leading-relaxed">
-              Writings on full-stack web architecture, artificial intelligence agents, developer workflows, and performance optimization.
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+              Honest reflections and technical post-mortems from building prototypes, testing AI models, and refining user flows.
             </p>
           </div>
         </div>
 
         {/* Articles List */}
-        {posts.length === 0 ? (
-          <div className="p-10 sm:p-16 rounded-3xl bg-zinc-900/60 border border-white/10 text-center space-y-3">
-            <p className="text-zinc-400 text-lg sm:text-xl font-medium">No articles published yet. Check back soon!</p>
-          </div>
-        ) : (
-          <div className="space-y-4 sm:space-y-6">
-            {posts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blog/${post.slug}`}
-                className="group block p-6 sm:p-8 md:p-9 rounded-3xl bg-zinc-900/60 border border-white/10 hover:border-white/30 hover:bg-zinc-900 transition-all duration-300 shadow-xl"
-              >
-                <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center justify-between">
-                  {/* Article Thumbnail Image */}
-                  {post.coverImage && (
-                    <div className="w-full md:w-72 h-48 sm:h-52 md:h-44 rounded-2xl overflow-hidden bg-zinc-800 shrink-0 border border-white/10 relative">
-                      <img
-                        src={post.coverImage}
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-
-                  {/* Article Text Content */}
-                  <div className="space-y-2.5 sm:space-y-3 flex-1 min-w-0">
-                    <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono text-zinc-500 uppercase tracking-wider">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar size={13} />
-                        {new Date(post.createdAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1 text-zinc-400">
-                        <Clock size={13} /> 5 min read
-                      </span>
-                    </div>
-
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-zinc-200 transition-colors line-clamp-2">
-                      {post.title}
-                    </h2>
-
-                    <p className="text-xs sm:text-sm md:text-base text-zinc-400 leading-relaxed line-clamp-2">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white pt-1 group-hover:translate-x-1 transition-transform">
-                      Read full article <ArrowRight size={15} />
-                    </div>
+        <div className="space-y-4">
+          {posts.map((post) => (
+            <Link
+              key={post.id}
+              href={`/blog/${post.slug}`}
+              className="group block p-6 sm:p-7 rounded-2xl bg-zinc-900/60 border border-white/10 hover:border-white/25 hover:bg-zinc-900 transition-all shadow-lg"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-2 flex-1 min-w-0">
+                  <div className="flex items-center gap-2.5 text-xs font-mono text-zinc-500 uppercase tracking-wider">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar size={13} />
+                      {new Date(post.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                    <span>•</span>
+                    <span className="flex items-center gap-1 text-emerald-400">
+                      <Clock size={13} /> 4 min read
+                    </span>
                   </div>
+
+                  <h2 className="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                    {post.title}
+                  </h2>
+
+                  <p className="text-xs sm:text-sm md:text-base text-zinc-400 leading-relaxed line-clamp-2">
+                    {post.excerpt}
+                  </p>
                 </div>
-              </Link>
-            ))}
-          </div>
-        )}
+
+                <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-zinc-300 group-hover:text-white shrink-0 self-start sm:self-center">
+                  <span>Read note</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
 
         {/* Footer */}
-        <footer className="pt-10 sm:pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 font-mono text-center sm:text-left">
+        <footer className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-600">Built with Next.js, Tailwind &amp; Framer Motion.</p>
+          <p className="text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>
