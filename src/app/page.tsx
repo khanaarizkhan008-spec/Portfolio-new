@@ -1,30 +1,14 @@
 import React from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  MapPin, 
-  FileText, 
-  GraduationCap, 
-  Award, 
-  ExternalLink, 
-  Calendar,
-  CheckCircle2,
-  Code2,
-  Sparkles,
-  Layers,
-  BookOpen,
-  ArrowUpRight
-} from "lucide-react";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
+import { ArrowRight, GraduationCap, Award, ExternalLink } from "lucide-react";
+import { prisma } from "@/lib/prisma";
 import ProjectCard, { ProjectData } from "@/components/ProjectCard";
 import ContactForm from "@/components/ContactForm";
 import PortalHero from "@/components/PortalHero";
 
 export const dynamic = "force-dynamic";
 
-export default function Home() {
-  // 1. Projects Data (Strictly authentic projects)
-  const projects: ProjectData[] = [
+const fallbackProjects: ProjectData[] = [
     {
       id: "nyaya",
       title: "Nyaya",
@@ -64,7 +48,54 @@ export default function Home() {
       liveUrl: "https://truth-lens-lyart-kappa.vercel.app/",
       disclaimer: "Experimental assistant tool; does not guarantee that every conclusion is correct. Always verify with primary sources.",
     },
-  ];
+];
+
+export default async function Home() {
+  let projects: ProjectData[] = fallbackProjects;
+  let resumeUrl: string | undefined = undefined;
+
+  try {
+    const [dbProjects, dbProfile] = await Promise.all([
+      prisma.project.findMany({
+        orderBy: [{ featured: "desc" }, { order: "asc" }],
+        take: 3,
+      }),
+      prisma.profile.findFirst(),
+    ]);
+
+    if (dbProfile?.resumeUrl) {
+      resumeUrl = dbProfile.resumeUrl;
+    }
+
+    if (dbProjects && dbProjects.length > 0) {
+      projects = dbProjects.map((p) => {
+        const match = fallbackProjects.find(
+          (f) => f.title.toLowerCase() === p.title.toLowerCase()
+        );
+        return {
+          id: p.id,
+          title: p.title,
+          shortDescription: p.description,
+          detailedDescription: match?.detailedDescription || p.description,
+          role: match?.role || "Full-stack architecture, UI/UX, and implementation.",
+          technicalChallenge:
+            match?.technicalChallenge ||
+            "Designing a clean, reliable user experience with responsive performance.",
+          learnings: match?.learnings,
+          technologies: p.tags
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+          status: p.featured ? "Featured build" : "Live prototype",
+          liveUrl: p.liveUrl || "",
+          githubUrl: p.githubUrl || undefined,
+          disclaimer: match?.disclaimer,
+        };
+      });
+    }
+  } catch {
+    projects = fallbackProjects;
+  }
 
   // 2. How I Work Steps
   const workflowSteps = [
@@ -146,7 +177,7 @@ export default function Home() {
       {/* ======================================================= */}
       {/* 1. GLYPH PORTAL HERO SECTION */}
       {/* ======================================================= */}
-      <PortalHero />
+      <PortalHero resumeUrl={resumeUrl} />
 
       {/* Container */}
       <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-28 space-y-20 sm:space-y-28">
@@ -488,7 +519,7 @@ export default function Home() {
               <Link
                 key={note.id}
                 href={`/blog/${note.slug}`}
-                className="group block p-6 sm:p-7 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/25 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
+                className="group block p-6 sm:p-7 rounded-2xl bg-zinc-50/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/10 hover:border-emerald-600/40 dark:hover:border-emerald-400/40 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:-translate-y-0.5 transition-all"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1.5 max-w-2xl">
@@ -571,18 +602,16 @@ export default function Home() {
               LinkedIn
             </a>
             <a
-              href="https://x.com/rizz-khan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
-            >
-              X / Twitter
-            </a>
-            <a
               href="mailto:khanaarizkhan008@gmail.com"
               className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               Email
+            </a>
+            <a
+              href="#"
+              className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors"
+            >
+              ↑ Top
             </a>
           </div>
         </footer>

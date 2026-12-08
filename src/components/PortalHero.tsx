@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, FileText, MapPin, Sparkles } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
-export default function PortalHero() {
+export default function PortalHero({ resumeUrl }: { resumeUrl?: string }) {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -293,11 +293,13 @@ export default function PortalHero() {
             </a>
 
             <a
-              href="mailto:khanaarizkhan008@gmail.com?subject=Resume%20Request%20-%20Mohammad%20Aariz%20Khan"
+              href={resumeUrl || "mailto:khanaarizkhan008@gmail.com?subject=Resume%20Request%20-%20Mohammad%20Aariz%20Khan"}
+              target={resumeUrl ? "_blank" : undefined}
+              rel={resumeUrl ? "noopener noreferrer" : undefined}
               className="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 text-emerald-100 hover:text-white font-mono text-xs tracking-wider uppercase border border-white/15 transition-colors flex items-center gap-2"
             >
               <FileText size={14} />
-              <span>Download resume</span>
+              <span>View resume</span>
             </a>
 
             <div className="flex items-center gap-2 sm:ml-auto">
@@ -320,16 +322,6 @@ export default function PortalHero() {
                 className="p-2.5 rounded-xl bg-black/20 text-emerald-100 hover:text-white border border-white/15 hover:border-white/35 transition-all"
               >
                 <LinkedinIcon size={16} />
-              </a>
-              <a
-                href="https://x.com/rizz-khan"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter / X Profile"
-                title="Twitter / X"
-                className="p-2.5 rounded-xl bg-black/20 text-emerald-100 hover:text-white border border-white/15 hover:border-white/35 transition-all"
-              >
-                <TwitterIcon size={16} />
               </a>
             </div>
           </div>

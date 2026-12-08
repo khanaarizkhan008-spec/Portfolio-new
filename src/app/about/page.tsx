@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Code2, Sparkles, MapPin, GraduationCap, Heart, CheckCircle2 } from "lucide-react";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
   title: "About Me — Mohammad Aariz Khan",
@@ -152,15 +152,6 @@ export default function AboutPage() {
                   className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   <LinkedinIcon size={16} />
-                </a>
-                <a
-                  href="https://x.com/rizz-khan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Twitter Profile"
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
-                >
-                  <TwitterIcon size={16} />
                 </a>
               </div>
             </div>

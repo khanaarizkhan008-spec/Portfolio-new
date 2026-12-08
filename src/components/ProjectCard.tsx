@@ -26,7 +26,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
 
   return (
     <>
-      <article className="group relative rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/25 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl">
+      <article className="group relative rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 hover:border-emerald-600/40 dark:hover:border-emerald-400/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 dark:shadow-xl">
         
         {/* Card Header & Visual Preview */}
         <div className="p-6 sm:p-7 space-y-5">
@@ -110,15 +110,17 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
 
         {/* Card Footer Actions */}
         <div className="p-6 pt-0 sm:p-7 sm:pt-0 flex items-center gap-3">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-zinc-950 text-xs font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <span>Live Prototype</span>
-            <ArrowUpRight size={14} />
-          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-zinc-950 text-xs font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>Live Prototype</span>
+              <ArrowUpRight size={14} />
+            </a>
+          )}
 
           <button
             type="button"

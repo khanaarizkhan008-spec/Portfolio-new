@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function ContactPage() {
           <h2 className="text-lg font-bold text-zinc-950 dark:text-white">
             Other ways to connect
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
               href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
               target="_blank"
@@ -77,21 +77,6 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-sm font-bold text-zinc-950 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">GitHub</h3>
                 <p className="text-xs text-zinc-500 font-mono">View repositories</p>
-              </div>
-            </a>
-
-            <a
-              href="https://x.com/rizz-khan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-5 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/30 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all flex items-center gap-3.5 group shadow-lg"
-            >
-              <div className="w-10 h-10 rounded-xl bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-800 dark:text-zinc-200 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <TwitterIcon size={18} />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-zinc-950 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">Twitter / X</h3>
-                <p className="text-xs text-zinc-500 font-mono">Follow updates</p>
               </div>
             </a>
           </div>
