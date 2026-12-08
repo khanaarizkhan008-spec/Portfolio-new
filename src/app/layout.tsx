@@ -34,12 +34,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <link id="theme-favicon" rel="icon" href="/icon-light.svg" type="image/svg+xml" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark");}else if(t==="dark"||window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark";if(d){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}var f=document.getElementById("theme-favicon");if(f){f.setAttribute("href",d?"/icon-dark.svg":"/icon-light.svg");}}catch(e){}})();`,
           }}
         />
       </head>

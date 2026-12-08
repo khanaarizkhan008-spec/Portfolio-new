@@ -6,12 +6,15 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     const root = document.documentElement;
     const isDark = root.classList.contains("dark");
+    const favicon = document.getElementById("theme-favicon");
     if (isDark) {
       root.classList.remove("dark");
       localStorage.setItem("theme", "light");
+      favicon?.setAttribute("href", "/icon-light.svg");
     } else {
       root.classList.add("dark");
       localStorage.setItem("theme", "dark");
+      favicon?.setAttribute("href", "/icon-dark.svg");
     }
   };
 
