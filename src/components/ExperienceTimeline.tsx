@@ -67,13 +67,13 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
     <div className="space-y-10 w-full">
       
       {/* Category Tabs */}
-      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-zinc-900/80 border border-white/10 w-fit font-mono">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-white/10 w-fit font-mono">
         <button
           onClick={() => setActiveTab("all")}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
             activeTab === "all"
-              ? "bg-white text-zinc-950 shadow-md"
-              : "text-zinc-400 hover:text-white hover:bg-white/5"
+              ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-md"
+              : "text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5"
           }`}
         >
           <Sparkles size={13} />
@@ -84,8 +84,8 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
           onClick={() => setActiveTab("work")}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
             activeTab === "work"
-              ? "bg-white text-zinc-950 shadow-md"
-              : "text-zinc-400 hover:text-white hover:bg-white/5"
+              ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-md"
+              : "text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5"
           }`}
         >
           <Briefcase size={13} />
@@ -96,8 +96,8 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
           onClick={() => setActiveTab("education")}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
             activeTab === "education"
-              ? "bg-white text-zinc-950 shadow-md"
-              : "text-zinc-400 hover:text-white hover:bg-white/5"
+              ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-md"
+              : "text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5"
           }`}
         >
           <GraduationCap size={14} />
@@ -138,11 +138,11 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                 className="relative group"
               >
                 {/* Glowing Interactive Node Icon */}
-                <div className="absolute -left-[31px] sm:-left-[55px] top-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-950 border-2 border-white/40 flex items-center justify-center text-white shadow-xl group-hover:scale-125 group-hover:border-white transition-transform duration-300 z-10">
+                <div className="absolute -left-[31px] sm:-left-[55px] top-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-950 border-2 border-white/40 flex items-center justify-center text-zinc-950 dark:text-white shadow-xl group-hover:scale-125 group-hover:border-white transition-transform duration-300 z-10">
                   {isWork ? (
-                    <Briefcase size={13} className="text-zinc-200" />
+                    <Briefcase size={13} className="text-zinc-800 dark:text-zinc-200" />
                   ) : (
-                    <GraduationCap size={14} className="text-white" />
+                    <GraduationCap size={14} className="text-zinc-950 dark:text-white" />
                   )}
                   {item.ongoing && (
                     <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
@@ -153,7 +153,7 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                 </div>
 
                 {/* Timeline Card */}
-                <div className="p-6 sm:p-8 md:p-9 rounded-3xl bg-zinc-900/70 hover:bg-zinc-900 border border-white/10 hover:border-white/30 transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden backdrop-blur-sm">
+                <div className="p-6 sm:p-8 md:p-9 rounded-3xl bg-zinc-50 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/30 transition-all duration-300 space-y-4 shadow-2xl relative overflow-hidden backdrop-blur-sm">
                   
                   {/* Card Header: Role, Org, Tag, and Date */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -162,8 +162,8 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                         <span
                           className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                             isWork
-                              ? "bg-white/5 text-zinc-300 border-white/10"
-                              : "bg-emerald-950/40 text-emerald-400 border-emerald-500/30"
+                              ? "bg-zinc-900/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/10"
+                              : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
                           }`}
                         >
                           {isWork ? "Work Experience" : "Education & Study"}
@@ -175,10 +175,10 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                         )}
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white group-hover:text-zinc-200 transition-colors">
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-zinc-950 dark:text-white group-hover:text-zinc-200 transition-colors">
                         {item.role}
                       </h3>
-                      <p className="text-sm sm:text-base font-semibold text-zinc-400 font-mono flex items-center gap-1.5">
+                      <p className="text-sm sm:text-base font-semibold text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono flex items-center gap-1.5">
                         <Building size={14} className="text-zinc-500" />
                         <span>{item.org}</span>
                       </p>
@@ -186,7 +186,7 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
 
                     {/* Date Pill & External Link */}
                     <div className="flex items-center gap-2.5 self-start sm:self-auto">
-                      <div className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-400 font-mono bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 whitespace-nowrap">
+                      <div className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono bg-zinc-900/5 dark:bg-white/5 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-white/10 whitespace-nowrap">
                         <Calendar size={13} />
                         <span>{startDateStr} — {endDateStr}</span>
                       </div>
@@ -197,7 +197,7 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit ${item.org}`}
-                          className="p-2 rounded-full bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10 shrink-0"
+                          className="p-2 rounded-full bg-zinc-900/5 dark:bg-white/5 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-colors border border-zinc-200 dark:border-white/10 shrink-0"
                         >
                           <ExternalLink size={14} />
                         </a>
@@ -206,17 +206,17 @@ export default function ExperienceTimeline({ experiences, workExperiences }: Exp
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {item.description}
                   </p>
 
                   {/* Skills/Tags if available */}
                   {item.skills && item.skills.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/5 font-mono">
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-zinc-200/70 dark:border-white/5 font-mono">
                       {item.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400 border border-white/5"
+                          className="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-900/5 dark:bg-white/5 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 border border-zinc-200/70 dark:border-white/5"
                         >
                           {skill}
                         </span>

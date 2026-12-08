@@ -124,12 +124,12 @@ export default async function BlogPostPage({
 
   if (!post) {
     return (
-      <main className="min-h-screen bg-[#09090b] text-zinc-100 flex items-center justify-center p-6">
-        <div className="text-center space-y-4 p-8 rounded-2xl bg-zinc-900 border border-white/10 max-w-md">
-          <p className="text-zinc-400 text-base">Note not found.</p>
+      <main className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 flex items-center justify-center p-6">
+        <div className="text-center space-y-4 p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 max-w-md">
+          <p className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 text-base">Note not found.</p>
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-zinc-950 font-semibold text-xs uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold text-xs uppercase tracking-wider"
           >
             <ArrowLeft size={14} /> Back to Build Notes
           </Link>
@@ -141,14 +141,14 @@ export default async function BlogPostPage({
   const html = await marked(post.content || "");
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-24 sm:pt-28 pb-24 selection:bg-emerald-500/20 selection:text-emerald-200">
+    <main className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 pt-14 sm:pt-20 pb-28 selection:bg-emerald-500/20 selection:text-emerald-200">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Back Link */}
         <div>
           <Link
             href="/#notes"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-400 hover:text-emerald-400 transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-emerald-400 transition-colors group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
             Back to Build Notes
@@ -167,31 +167,31 @@ export default async function BlogPostPage({
               })}
             </span>
             <span>•</span>
-            <span className="flex items-center gap-1 text-emerald-400">
+            <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
               <Clock size={13} /> 4 min read
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-950 dark:text-white leading-tight">
             {post.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
             {post.excerpt}
           </p>
         </div>
 
         {/* Markdown Content */}
         <div
-          className="prose prose-invert prose-zinc max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-p:text-zinc-300 prose-p:leading-relaxed prose-a:text-emerald-400 prose-code:text-emerald-300 prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-pre:bg-zinc-900 prose-pre:border prose-pre:border-white/10 space-y-5 pt-6 border-t border-white/10"
+          className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-p:text-zinc-300 prose-p:leading-relaxed prose-a:text-emerald-400 prose-code:text-emerald-700 dark:prose-code:text-emerald-300 prose-code:bg-zinc-900/5 dark:prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-pre:bg-zinc-100 dark:prose-pre:bg-zinc-900 prose-pre:border prose-pre:border-white/10 space-y-5 pt-6 border-t border-zinc-200 dark:border-white/10"
           dangerouslySetInnerHTML={{ __html: html as string }}
         />
 
         {/* Bottom Navigation */}
-        <div className="pt-10 border-t border-white/10 flex items-center justify-between">
+        <div className="pt-10 border-t border-zinc-200 dark:border-white/10 flex items-center justify-between">
           <Link
             href="/#notes"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white hover:text-zinc-950 text-zinc-300 font-medium text-xs uppercase tracking-wider transition-all duration-200 border border-white/10"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900/5 dark:bg-white/5 hover:bg-white hover:text-zinc-950 text-zinc-700 dark:text-zinc-300 font-medium text-xs uppercase tracking-wider transition-all duration-200 border border-zinc-200 dark:border-white/10"
           >
             <ArrowLeft size={14} /> All Build Notes
           </Link>

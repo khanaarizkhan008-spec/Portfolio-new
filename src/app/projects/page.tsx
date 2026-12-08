@@ -60,27 +60,27 @@ export default async function ProjectsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#09090b] text-zinc-100 pt-24 sm:pt-28 pb-24 selection:bg-emerald-500/20 selection:text-emerald-200">
+    <main className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 pt-14 sm:pt-20 pb-28 selection:bg-emerald-500/20 selection:text-emerald-200">
       <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         
         {/* Top Back Navigation & Header */}
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </Link>
 
           <div className="space-y-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+            <span className="text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
               Selected Builds
             </span>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
               Projects
             </h1>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
               Software prototypes, AI applications, and experiments I’ve built to explore real-world problem spaces.
             </p>
           </div>
@@ -90,9 +90,9 @@ export default async function ProjectsPage() {
         <ProjectListClient projects={projects} />
 
         {/* Footer */}
-        <footer className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
+        <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="text-zinc-500 dark:text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

@@ -91,7 +91,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
           
           {/* Search Input Box */}
           <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
               <Search size={16} className="sm:w-[18px] sm:h-[18px]" />
             </div>
             <input
@@ -99,12 +99,12 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects by title, tech stack, or description..."
-              className="w-full pl-10 sm:pl-11 pr-10 py-3 sm:py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 text-white placeholder-zinc-500 text-xs sm:text-sm focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-mono shadow-xl"
+              className="w-full pl-10 sm:pl-11 pr-10 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder-zinc-500 text-xs sm:text-sm focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-mono shadow-xl"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-zinc-400 hover:text-white cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={15} />
               </button>
@@ -113,19 +113,19 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
 
           {/* Sort Dropdown */}
           <div className="relative w-full sm:w-auto shrink-0 font-mono">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
               <ArrowUpDown size={14} />
             </div>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Sort projects"
-              className="w-full sm:w-auto pl-9 pr-8 py-3 sm:py-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 text-white text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all cursor-pointer shadow-xl appearance-none"
+              className="w-full sm:w-auto pl-9 pr-8 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all cursor-pointer shadow-xl appearance-none"
             >
-              <option value="featured" className="bg-zinc-900 text-white">Sort: Featured First</option>
-              <option value="newest" className="bg-zinc-900 text-white">Sort: Newest First</option>
-              <option value="oldest" className="bg-zinc-900 text-white">Sort: Oldest First</option>
-              <option value="alpha" className="bg-zinc-900 text-white">Sort: Alphabetical (A-Z)</option>
+              <option value="featured" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Featured First</option>
+              <option value="newest" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Newest First</option>
+              <option value="oldest" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Oldest First</option>
+              <option value="alpha" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Alphabetical (A-Z)</option>
             </select>
           </div>
 
@@ -142,8 +142,8 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                   onClick={() => setSelectedTag(tag)}
                   className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? "bg-white text-zinc-950 shadow-md"
-                      : "bg-zinc-900/80 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-white/10"
+                      ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-md"
+                      : "bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-800 border border-zinc-200 dark:border-white/10"
                   }`}
                 >
                   {tag}
@@ -156,9 +156,9 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
 
       {/* Projects Grid / Empty State */}
       {filteredProjects.length === 0 ? (
-        <div className="p-10 sm:p-16 rounded-3xl bg-zinc-900/60 border border-white/10 text-center space-y-4">
-          <p className="text-zinc-300 text-base sm:text-lg font-medium">
-            No projects found matching &ldquo;<span className="text-white font-bold">{searchQuery || selectedTag}</span>&rdquo;
+        <div className="p-10 sm:p-16 rounded-3xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 text-center space-y-4">
+          <p className="text-zinc-700 dark:text-zinc-300 text-base sm:text-lg font-medium">
+            No projects found matching &ldquo;<span className="text-zinc-950 dark:text-white font-bold">{searchQuery || selectedTag}</span>&rdquo;
           </p>
           <button
             onClick={() => {
@@ -166,7 +166,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
               setSelectedTag("All");
               setSortBy("featured");
             }}
-            className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 transition-all cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-zinc-900/5 dark:bg-white/10 hover:bg-white hover:text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 transition-all cursor-pointer"
           >
             Clear Filters
           </button>
@@ -182,11 +182,11 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.25 }}
-                className="group relative bg-zinc-900/60 hover:bg-zinc-900 border border-white/10 hover:border-white/30 rounded-3xl p-5 sm:p-7 transition-all duration-300 shadow-2xl flex flex-col justify-between space-y-5 sm:space-y-6"
+                className="group relative bg-zinc-50/90 dark:bg-zinc-900/60 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/30 rounded-3xl p-5 sm:p-7 transition-all duration-300 shadow-2xl flex flex-col justify-between space-y-5 sm:space-y-6"
               >
                 <div className="space-y-4 sm:space-y-5">
                   {/* Thumbnail */}
-                  <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-zinc-800 relative border border-white/10">
+                  <div className="w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 relative border border-zinc-200 dark:border-white/10">
                     {project.coverImage ? (
                       <img
                         src={project.coverImage}
@@ -207,10 +207,10 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
 
                   {/* Title & Description */}
                   <div className="space-y-1.5 sm:space-y-2">
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white group-hover:text-zinc-200 transition-colors">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-zinc-950 dark:text-white group-hover:text-zinc-200 transition-colors">
                       {project.title}
                     </h2>
-                    <p className="text-xs sm:text-sm md:text-base text-zinc-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm md:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {project.description}
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                           <button
                             key={trimmed}
                             onClick={() => setSelectedTag(trimmed)}
-                            className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-md bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 border border-white/10 font-medium transition-colors cursor-pointer"
+                            className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-md bg-zinc-900/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 font-medium transition-colors cursor-pointer"
                           >
                             {trimmed}
                           </button>
@@ -235,7 +235,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2.5 sm:gap-3 pt-3 border-t border-white/10">
+                <div className="flex items-center gap-2.5 sm:gap-3 pt-3 border-t border-zinc-200 dark:border-white/10">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
@@ -251,7 +251,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+                      className="flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
                     >
                       Source Code <GithubIcon size={13} />
                     </a>
