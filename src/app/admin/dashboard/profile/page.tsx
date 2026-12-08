@@ -80,14 +80,14 @@ export default async function ProfilePage() {
 
               <div className="space-y-1.5">
                 <label htmlFor="input-bio" className="text-xs font-mono uppercase tracking-wider text-zinc-400">
-                  Short Bio (About Glimpse)
+                  Bio / About Me Narrative (new lines create paragraphs)
                 </label>
                 <textarea 
                   id="input-bio"
                   name="bio" 
                   defaultValue={activeProfile.bio} 
-                  rows={4}
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all resize-none font-mono text-sm"
+                  rows={6}
+                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-white outline-none focus:border-emerald-500 transition-all resize-y font-mono text-sm"
                 />
               </div>
 

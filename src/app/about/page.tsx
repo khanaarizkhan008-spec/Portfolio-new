@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Code2, Sparkles, MapPin, GraduationCap, Heart, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Code2, Sparkles, MapPin, GraduationCap } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
@@ -8,9 +8,12 @@ export const metadata: Metadata = {
   description: "Learn more about Mohammad Aariz Khan, a Computer Science student in Chennai focused on AI/ML and full-stack development.",
 };
 
-export const dynamic = "force-dynamic";
-
 export default function AboutPage() {
+  const location = "Chennai, Tamil Nadu, India";
+  const role = "AI/ML Systems & Full-Stack Web";
+  const githubUrl = "https://github.com/khanaarizkhan008-spec";
+  const linkedinUrl = "https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/";
+  const name = "Mohammad Aariz Khan";
   return (
     <main className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 pt-14 sm:pt-20 pb-28 selection:bg-emerald-500/20 selection:text-emerald-200">
       <div className="w-full max-w-[1150px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -45,16 +48,16 @@ export default function AboutPage() {
           <div className="lg:col-span-8 space-y-6">
             <div className="p-6 sm:p-8 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 space-y-5 text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed shadow-xl">
               <p>
-                I’m Mohammad Aariz Khan, a Computer Science student based in Chennai, India. My current focus is AI/ML, data science, and full-stack product development.
+                I’m Mohammad Aariz Khan, a Computer Science student based in Chennai, India, focused on AI/ML, data science, and full-stack software engineering.
               </p>
               <p>
-                I learn best by building. My recent projects explore legal information, misinformation analysis, and multi-model AI applications. I enjoy taking a complicated problem, reducing it to a usable first version, and then improving the parts that do not work.
+                I learn best by building. I enjoy taking complex, messy problems, turning them into clean working software, and iterating until the experience feels effortless.
               </p>
               <p>
-                Rather than treating artificial intelligence as magic, I’m interested in understanding the practical engineering constraints: how context bounding affects retrieval accuracy, why disclaimers must be built into user flows, and how to normalize heterogeneous model APIs.
+                Across backend systems, AI workflows, and user interfaces, I care about practical engineering—shipping reliable tools with thoughtful design and clear boundaries.
               </p>
               <p className="text-zinc-950 dark:text-white font-medium">
-                I’m currently open to internships, collaborations, and opportunities where I can learn from experienced engineers while contributing to real products.
+                Always open to meaningful collaborations, internships, and conversations around building great software.
               </p>
             </div>
 
@@ -99,7 +102,7 @@ export default function AboutPage() {
                   <MapPin size={15} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-zinc-500 block text-[10px]">Location</span>
-                    <span>Chennai, Tamil Nadu, India</span>
+                    <span>{location}</span>
                   </div>
                 </div>
 
@@ -115,7 +118,7 @@ export default function AboutPage() {
                   <Code2 size={15} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-zinc-500 block text-[10px]">Primary Focus</span>
-                    <span>AI/ML Systems &amp; Full-Stack Web</span>
+                    <span>{role}</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +139,7 @@ export default function AboutPage() {
               <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">Socials</span>
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com/khanaarizkhan008-spec"
+                  href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
@@ -145,7 +148,7 @@ export default function AboutPage() {
                   <GithubIcon size={16} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
+                  href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
@@ -162,7 +165,7 @@ export default function AboutPage() {
 
         {/* Footer */}
         <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
-          <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {name}. All rights reserved.</p>
           <p className="text-zinc-500 dark:text-zinc-500">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
