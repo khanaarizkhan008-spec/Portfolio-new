@@ -126,7 +126,7 @@ export default async function BlogPostPage({
     return (
       <main className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 flex items-center justify-center p-6">
         <div className="text-center space-y-4 p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 max-w-md">
-          <p className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 text-base">Note not found.</p>
+          <p className="text-zinc-600 dark:text-zinc-400 text-base">Note not found.</p>
           <Link
             href="/blog"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold text-xs uppercase tracking-wider"
@@ -148,7 +148,7 @@ export default async function BlogPostPage({
         <div>
           <Link
             href="/#notes"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-emerald-400 transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-emerald-400 transition-colors group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
             Back to Build Notes
@@ -176,7 +176,7 @@ export default async function BlogPostPage({
             {post.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
             {post.excerpt}
           </p>
         </div>

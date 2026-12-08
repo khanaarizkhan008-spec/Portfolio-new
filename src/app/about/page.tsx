@@ -19,7 +19,7 @@ export default function AboutPage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -32,7 +32,7 @@ export default function AboutPage() {
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
               About me
             </h1>
-            <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
               Who I am, what drives my engineering exploration, and how I approach learning.
             </p>
           </div>
@@ -68,19 +68,19 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-700 dark:text-zinc-300">
                 <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-white/5 space-y-1">
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">1. Truthful Framing</span>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Communicating tool limits clearly rather than overpromising autonomous capabilities.</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">Communicating tool limits clearly rather than overpromising autonomous capabilities.</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-white/5 space-y-1">
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">2. Iterative Feedback</span>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Deploying a working flow quickly to discover the real failure modes.</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">Deploying a working flow quickly to discover the real failure modes.</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-white/5 space-y-1">
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">3. Practical Problem Scoping</span>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Targeting concrete user pain points instead of generic demonstrations.</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">Targeting concrete user pain points instead of generic demonstrations.</p>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-white/5 space-y-1">
                   <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">4. Transparent Documentation</span>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Writing down what broke and what was learned from every experiment.</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">Writing down what broke and what was learned from every experiment.</p>
                 </div>
               </div>
             </div>
@@ -133,14 +133,14 @@ export default function AboutPage() {
 
             {/* Social Links */}
             <div className="p-5 rounded-2xl bg-zinc-50/60 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/10 flex items-center justify-between">
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Socials</span>
+              <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">Socials</span>
               <div className="flex items-center gap-2">
                 <a
                   href="https://github.com/khanaarizkhan008-spec"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   <GithubIcon size={16} />
                 </a>
@@ -149,7 +149,7 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   <LinkedinIcon size={16} />
                 </a>
@@ -158,7 +158,7 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Twitter Profile"
-                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
                   <TwitterIcon size={16} />
                 </a>
@@ -172,7 +172,7 @@ export default function AboutPage() {
         {/* Footer */}
         <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-500 dark:text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="text-zinc-500 dark:text-zinc-500">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

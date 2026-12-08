@@ -118,6 +118,8 @@ export default function GlyphPortal({
     const choices = section.querySelector<HTMLElement>("[data-gp-choices]")!;
     const buttons = Array.from(choices.querySelectorAll<HTMLButtonElement>("button"));
     const picker = section.querySelector<HTMLSelectElement>("[data-gp-select]")!;
+    const enterLink = section.querySelector<HTMLAnchorElement>("[data-gp-enter]")!;
+    const contentEl = section.querySelector<HTMLElement>("[data-gp-content]")!;
     const root = scrollParent(section);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const canvas = document.createElement("canvas");
@@ -228,6 +230,7 @@ export default function GlyphPortal({
       section.dataset.gpChoosing = String(choosing);
       // Drop the clip only after the camera has already filled the viewport with ink.
       field.style.clipPath = t >= 1 ? "none" : `url(#${clipId})`;
+      if (p < 0.78 && document.activeElement === contentEl) contentEl.blur();
       section.style.setProperty("--gp-caption", String(1 - smooth(0.01, 0.16, p)));
       section.style.setProperty("--gp-reveal", String(isStatic ? 1 : smooth(0.78, 0.9, p)));
       section.style.setProperty("--gp-field-scale", String(1 + .16 * smooth(0, .82, p)));
@@ -301,6 +304,38 @@ export default function GlyphPortal({
       const next = candidates.find((candidate) => candidate.index === Number(picker.value));
       if (next) { select(next); paint(position()); }
     };
+    let scrollAnim = 0;
+    const cancelSmoothScroll = () => {
+      if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = 0; }
+    };
+    const handleEnterClick = (event: MouseEvent) => {
+      if (motion.matches || !browserFrameSeen || stalled) return;
+      event.preventDefault();
+      cancelSmoothScroll();
+      const startY = root ? root.scrollTop : window.scrollY;
+      const targetY = startY + contentEl.getBoundingClientRect().top - (root ? root.getBoundingClientRect().top + root.clientTop : 0);
+      const distance = targetY - startY;
+      if (Math.abs(distance) < 2) return;
+      const duration = 1600;
+      const startTime = performance.now();
+      const easeInOutCubic = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const step = (now: number) => {
+        if (disposed) return;
+        const elapsed = Math.min(1, (now - startTime) / duration);
+        const nextY = startY + distance * easeInOutCubic(elapsed);
+        if (root) root.scrollTop = nextY;
+        else window.scrollTo({ top: nextY, behavior: "instant" });
+        if (elapsed < 1) {
+          scrollAnim = requestAnimationFrame(step);
+        } else {
+          scrollAnim = 0;
+        }
+      };
+      scrollAnim = requestAnimationFrame(step);
+    };
+    enterLink.addEventListener("click", handleEnterClick);
+    (root ?? window).addEventListener("wheel", cancelSmoothScroll, { passive: true });
+    (root ?? window).addEventListener("touchstart", cancelSmoothScroll, { passive: true });
     choices.addEventListener("pointerover", choose);
     choices.addEventListener("click", choose);
     choices.addEventListener("focusin", choose);
@@ -326,6 +361,10 @@ export default function GlyphPortal({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      cancelSmoothScroll();
+      enterLink.removeEventListener("click", handleEnterClick);
+      (root ?? window).removeEventListener("wheel", cancelSmoothScroll);
+      (root ?? window).removeEventListener("touchstart", cancelSmoothScroll);
       observer.disconnect();
       visibility.disconnect();
       (root ?? window).removeEventListener("scroll", scroll);

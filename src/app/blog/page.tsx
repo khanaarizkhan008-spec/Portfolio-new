@@ -57,7 +57,7 @@ export default async function BlogPage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -70,7 +70,7 @@ export default async function BlogPage() {
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
               Build notes
             </h1>
-            <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
               Honest reflections and technical post-mortems from building prototypes, testing AI models, and refining user flows.
             </p>
           </div>
@@ -105,7 +105,7 @@ export default async function BlogPage() {
                     {post.title}
                   </h2>
 
-                  <p className="text-xs sm:text-sm md:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
                     {post.excerpt}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export default async function BlogPage() {
         {/* Footer */}
         <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-500 dark:text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="text-zinc-500 dark:text-zinc-500">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

@@ -45,7 +45,7 @@ export default function ExperiencePage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -58,7 +58,7 @@ export default function ExperiencePage() {
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
               Education and learning
             </h1>
-            <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
               My current academic studies and verified learning workshops.
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function ExperiencePage() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <GraduationCap size={16} className="text-emerald-700 dark:text-emerald-400" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">{edu.location}</span>
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">{edu.location}</span>
                 </div>
                 <h2 className="text-xl font-bold text-zinc-950 dark:text-white">
                   {edu.degree}
@@ -82,11 +82,11 @@ export default function ExperiencePage() {
                 <p className="text-sm text-zinc-700 dark:text-zinc-300 font-medium">
                   {edu.institution}
                 </p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 pt-1 leading-relaxed max-w-2xl">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 pt-1 leading-relaxed max-w-2xl">
                   {edu.notes}
                 </p>
               </div>
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start shrink-0">
+              <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start shrink-0">
                 {edu.period}
               </span>
             </div>
@@ -105,7 +105,7 @@ export default function ExperiencePage() {
             <h2 className="text-xl font-bold text-zinc-950 dark:text-white">
               AI Tools Workshop
             </h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 font-mono">
               United Latino Students Association • June 2025
             </p>
             <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed">
@@ -127,7 +127,7 @@ export default function ExperiencePage() {
         {/* Footer */}
         <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-500 dark:text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="text-zinc-500 dark:text-zinc-500">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

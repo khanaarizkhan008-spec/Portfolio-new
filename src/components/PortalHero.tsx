@@ -1,10 +1,21 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText, MapPin, Sparkles } from "lucide-react";
 import GlyphPortal from "@/components/ui/glyph-portal";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/SocialIcons";
 
 export default function PortalHero() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <div
       data-portal-hero
@@ -188,7 +199,7 @@ export default function PortalHero() {
 
       <GlyphPortal
         word="AARIZ"
-        scrollLength={2.2}
+        scrollLength={isMobile ? 1.25 : 2.2}
         interactive={true}
         annotations={false}
         fontFamily='"Arial Black", "Arial", sans-serif'

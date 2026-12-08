@@ -91,7 +91,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
           
           {/* Search Input Box */}
           <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none text-zinc-600 dark:text-zinc-400">
               <Search size={16} className="sm:w-[18px] sm:h-[18px]" />
             </div>
             <input
@@ -99,12 +99,12 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects by title, tech stack, or description..."
-              className="w-full pl-10 sm:pl-11 pr-10 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder-zinc-500 text-xs sm:text-sm focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-mono shadow-xl"
+              className="w-full pl-10 sm:pl-11 pr-10 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-600/60 dark:focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/15 transition-all font-mono shadow-sm dark:shadow-xl"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3.5 sm:pr-4 flex items-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
               >
                 <X size={15} />
               </button>
@@ -113,14 +113,14 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
 
           {/* Sort Dropdown */}
           <div className="relative w-full sm:w-auto shrink-0 font-mono">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-600 dark:text-zinc-400">
               <ArrowUpDown size={14} />
             </div>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Sort projects"
-              className="w-full sm:w-auto pl-9 pr-8 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all cursor-pointer shadow-xl appearance-none"
+              className="w-full sm:w-auto pl-9 pr-8 py-3 sm:py-3.5 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-emerald-600/60 dark:focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/15 transition-all cursor-pointer shadow-sm dark:shadow-xl appearance-none"
             >
               <option value="featured" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Featured First</option>
               <option value="newest" className="bg-white dark:bg-zinc-900 text-zinc-950 dark:text-white">Sort: Newest First</option>
@@ -143,7 +143,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                   className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-md"
-                      : "bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-800 border border-zinc-200 dark:border-white/10"
+                      : "bg-zinc-100/80 dark:bg-zinc-900/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-white/10"
                   }`}
                 >
                   {tag}
@@ -166,7 +166,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
               setSelectedTag("All");
               setSortBy("featured");
             }}
-            className="px-5 py-2.5 rounded-xl bg-zinc-900/5 dark:bg-white/10 hover:bg-white hover:text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 transition-all cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-zinc-900/5 dark:bg-white/10 hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 text-xs font-mono font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 transition-all cursor-pointer"
           >
             Clear Filters
           </button>
@@ -210,7 +210,7 @@ export default function ProjectListClient({ projects }: { projects: ProjectItem[
                     <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-zinc-950 dark:text-white group-hover:text-zinc-200 transition-colors">
                       {project.title}
                     </h2>
-                    <p className="text-xs sm:text-sm md:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {project.description}
                     </p>
                   </div>

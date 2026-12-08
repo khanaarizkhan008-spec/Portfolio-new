@@ -82,7 +82,7 @@ export default function ContactForm({
 
           {/* Quick Copy Email Box */}
           <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-white/10 space-y-2">
-            <p className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Direct Email</p>
+            <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400 uppercase tracking-wider">Direct Email</p>
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-mono text-zinc-800 dark:text-zinc-200 truncate">{email}</span>
               <button
@@ -107,13 +107,13 @@ export default function ContactForm({
           </div>
 
           {/* Location & Details */}
-          <div className="space-y-2.5 pt-1 text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono">
+          <div className="space-y-2.5 pt-1 text-xs text-zinc-600 dark:text-zinc-400 font-mono">
             <div className="flex items-center gap-2">
-              <MapPin size={14} className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 shrink-0" />
+              <MapPin size={14} className="text-zinc-600 dark:text-zinc-400 shrink-0" />
               <span>{location}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Mail size={14} className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 shrink-0" />
+              <Mail size={14} className="text-zinc-600 dark:text-zinc-400 shrink-0" />
               <span>Direct inquiries &amp; project chats</span>
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function ContactForm({
             <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
               Send a note
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
               Leave your details below and I&rsquo;ll get back to you as soon as possible.
             </p>
           </div>
@@ -157,7 +157,7 @@ export default function ContactForm({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3.5 rounded-xl bg-red-950/40 border border-red-500/30 text-red-300 text-xs flex items-center gap-2 font-mono">
+                <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-300 text-xs flex items-center gap-2 font-mono">
                   <AlertCircle size={15} className="shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -165,8 +165,8 @@ export default function ContactForm({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
-                    <User size={13} /> Your Name
+                  <label htmlFor="contact-name" className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                    <User size={13} className="text-emerald-700 dark:text-emerald-400" /> Your Name
                   </label>
                   <input
                     id="contact-name"
@@ -175,13 +175,13 @@ export default function ContactForm({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Smith"
-                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono"
+                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm shadow-xs focus:outline-none focus:border-emerald-600/60 dark:focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/15 transition-all font-mono"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
-                    <Mail size={13} /> Your Email
+                  <label htmlFor="contact-email" className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                    <Mail size={13} className="text-emerald-700 dark:text-emerald-400" /> Your Email
                   </label>
                   <input
                     id="contact-email"
@@ -190,14 +190,14 @@ export default function ContactForm({
                     value={userEmail}
                     onChange={(e) => setUserEmail(e.target.value)}
                     placeholder="alex@example.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono"
+                    className="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm shadow-xs focus:outline-none focus:border-emerald-600/60 dark:focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/15 transition-all font-mono"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
-                  <MessageSquare size={13} /> Message
+                <label htmlFor="contact-message" className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+                  <MessageSquare size={13} className="text-emerald-700 dark:text-emerald-400" /> Message
                 </label>
                 <textarea
                   id="contact-message"
@@ -206,18 +206,18 @@ export default function ContactForm({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about what you're working on, an opportunity, or a question..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all font-mono resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950/90 border border-zinc-200 dark:border-white/10 text-zinc-950 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm shadow-xs focus:outline-none focus:border-emerald-600/60 dark:focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-500/15 transition-all font-mono resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-zinc-950 font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-zinc-950 font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-sm"
               >
                 {isSubmitting ? (
                   <>
-                    <span className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
+                    <span className="w-4 h-4 border-2 border-white dark:border-zinc-950 border-t-transparent rounded-full animate-spin" />
                     <span>Sending...</span>
                   </>
                 ) : (

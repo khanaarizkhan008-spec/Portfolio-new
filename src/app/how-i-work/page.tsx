@@ -65,7 +65,7 @@ export default function HowIWorkPage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -78,7 +78,7 @@ export default function HowIWorkPage() {
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 dark:text-white">
               How I work
             </h1>
-            <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
               A pragmatic 4-step approach to turning complex software ideas into working prototypes.
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function HowIWorkPage() {
                       {item.title}
                     </h2>
                   </div>
-                  <div className="w-8 h-8 rounded-lg bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 self-start sm:self-auto">
+                  <div className="w-8 h-8 rounded-lg bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-400 self-start sm:self-auto">
                     <Icon size={16} />
                   </div>
                 </div>
@@ -112,7 +112,7 @@ export default function HowIWorkPage() {
                 </p>
 
                 <div className="pt-2 border-t border-zinc-200/70 dark:border-white/5">
-                  <ul className="space-y-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
+                  <ul className="space-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                     {item.details.map((detail, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <CheckCircle2 size={15} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
@@ -130,7 +130,7 @@ export default function HowIWorkPage() {
         <div className="p-6 sm:p-8 rounded-2xl bg-zinc-50/60 dark:bg-zinc-900/40 border border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-zinc-950 dark:text-white">Have a problem worth exploring?</h3>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Let’s discuss how we can build a focused prototype around it.</p>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">Let’s discuss how we can build a focused prototype around it.</p>
           </div>
           <Link
             href="/contact"
@@ -144,7 +144,7 @@ export default function HowIWorkPage() {
         {/* Footer */}
         <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Mohammad Aariz Khan. All rights reserved.</p>
-          <p className="text-zinc-500 dark:text-zinc-600">Built with Next.js &amp; Tailwind CSS.</p>
+          <p className="text-zinc-500 dark:text-zinc-500">Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
 
       </div>

@@ -164,7 +164,7 @@ export default function Home() {
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
                 Selected work
               </h2>
-              <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
                 These are the products I’ve spent the most time building, breaking, and improving. Some are polished prototypes; others are experiments that taught me something important.
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function Home() {
                     {step.title}
                   </h3>
                 </div>
-                <p className="text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -303,7 +303,7 @@ export default function Home() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <GraduationCap size={16} className="text-emerald-700 dark:text-emerald-400" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Undergraduate Degree</span>
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Undergraduate Degree</span>
                 </div>
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
                   B.Tech — Computer Science, AI/ML and Data Science
@@ -311,9 +311,9 @@ export default function Home() {
                 <p className="text-sm text-zinc-700 dark:text-zinc-300 font-medium">
                   NxtWave Institute of Advanced Technologies — NIAT
                 </p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono">Chennai, India</p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 font-mono">Chennai, India</p>
               </div>
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
+              <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
                 2025–2029
               </span>
             </div>
@@ -323,7 +323,7 @@ export default function Home() {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <GraduationCap size={16} className="text-emerald-700 dark:text-emerald-400" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Undergraduate Degree</span>
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Undergraduate Degree</span>
                 </div>
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
                   B.Tech — Computer Science, AI/ML and Data Science
@@ -332,7 +332,7 @@ export default function Home() {
                   B.S. Abdur Rahman Crescent Institute of Science and Technology
                 </p>
               </div>
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
+              <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
                 2025–2029
               </span>
             </div>
@@ -341,8 +341,8 @@ export default function Home() {
             <div className="p-6 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <GraduationCap size={16} className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Senior Secondary / High School</span>
+                  <GraduationCap size={16} className="text-zinc-600 dark:text-zinc-400" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Senior Secondary / High School</span>
                 </div>
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
                   Senior Secondary / PUC
@@ -351,7 +351,7 @@ export default function Home() {
                   Hosur Public School
                 </p>
               </div>
-              <span className="text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
+              <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/5 dark:bg-white/5 border border-zinc-200 dark:border-white/10 self-start">
                 2023–2025
               </span>
             </div>
@@ -368,7 +368,7 @@ export default function Home() {
                 <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
                   AI Tools Workshop
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 font-mono">
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 font-mono">
                   United Latino Students Association • June 2025
                 </p>
                 <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed">
@@ -404,7 +404,7 @@ export default function Home() {
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
                 Technical toolbox
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl">
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
                 An honest snapshot of what I work with day-to-day versus what I have experimented with or am currently exploring.
               </p>
             </div>
@@ -469,7 +469,7 @@ export default function Home() {
               <h2 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
                 Build notes
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 max-w-2xl">
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
                 Honest notes and post-mortems from building prototypes, testing AI models, and refining user flows.
               </p>
             </div>
@@ -492,7 +492,7 @@ export default function Home() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1.5 max-w-2xl">
-                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
                       <span>{note.date}</span>
                       <span>•</span>
                       <span className="text-emerald-700 dark:text-emerald-400">{note.category}</span>
@@ -502,7 +502,7 @@ export default function Home() {
                     <h3 className="text-lg font-bold text-zinc-950 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                       {note.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {note.excerpt}
                     </p>
                   </div>
@@ -548,17 +548,17 @@ export default function Home() {
         {/* ======================================================= */}
         {/* 9. FOOTER */}
         {/* ======================================================= */}
-        <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 text-center sm:text-left">
+        <footer className="pt-10 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-600 dark:text-zinc-400 text-center sm:text-left">
           <div>
             <p className="text-zinc-700 dark:text-zinc-300">Mohammad Aariz Khan • Chennai, India</p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-600 dark:text-zinc-400">Computer Science Student · AI/ML &amp; Full-Stack</p>
+            <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Computer Science Student · AI/ML &amp; Full-Stack</p>
           </div>
           <div className="flex items-center gap-4">
             <a
               href="https://github.com/khanaarizkhan008-spec"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               GitHub
             </a>
@@ -566,7 +566,7 @@ export default function Home() {
               href="https://www.linkedin.com/in/mohammad-aariz-khan-s-557566369/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               LinkedIn
             </a>
@@ -574,13 +574,13 @@ export default function Home() {
               href="https://x.com/rizz-khan"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               X / Twitter
             </a>
             <a
               href="mailto:khanaarizkhan008@gmail.com"
-              className="text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               Email
             </a>

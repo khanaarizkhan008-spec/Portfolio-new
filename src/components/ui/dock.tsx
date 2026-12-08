@@ -32,6 +32,7 @@ type DockProps = {
   distance?: number;
   panelHeight?: number;
   magnification?: number;
+  baseSize?: number;
   spring?: SpringOptions;
 };
 type DockItemProps = {
@@ -53,6 +54,7 @@ type DocContextType = {
   mouseX: MotionValue;
   spring: SpringOptions;
   magnification: number;
+  baseSize: number;
   distance: number;
 };
 type DockProviderProps = {
@@ -79,6 +81,7 @@ function Dock({
   className,
   spring = { mass: 0.1, stiffness: 150, damping: 12 },
   magnification = DEFAULT_MAGNIFICATION,
+  baseSize = 40,
   distance = DEFAULT_DISTANCE,
   panelHeight = DEFAULT_PANEL_HEIGHT,
 }: DockProps) {
@@ -117,7 +120,7 @@ function Dock({
         role='toolbar'
         aria-label='Application dock'
       >
-        <DockProvider value={{ mouseX, spring, distance, magnification }}>
+        <DockProvider value={{ mouseX, spring, distance, magnification, baseSize }}>
           {children}
         </DockProvider>
       </motion.div>
@@ -128,7 +131,7 @@ function Dock({
 function DockItem({ children, className, onClick, 'aria-label': ariaLabel }: DockItemProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const { distance, magnification, mouseX, spring } = useDock();
+  const { distance, magnification, baseSize, mouseX, spring } = useDock();
 
   const isHovered = useMotionValue(0);
 
@@ -140,7 +143,7 @@ function DockItem({ children, className, onClick, 'aria-label': ariaLabel }: Doc
   const widthTransform = useTransform(
     mouseDistance,
     [-distance, 0, distance],
-    [40, magnification, 40]
+    [baseSize, magnification, baseSize]
   );
 
   const width = useSpring(widthTransform, spring);

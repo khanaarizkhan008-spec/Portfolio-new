@@ -45,7 +45,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Source code for ${project.title}`}
-                  className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-colors"
+                  className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-colors"
                 >
                   <GithubIcon size={15} />
                 </a>
@@ -56,7 +56,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Live demo for ${project.title}`}
-                  className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-colors"
+                  className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-colors"
                 >
                   <ExternalLink size={15} />
                 </a>
@@ -77,18 +77,18 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
           {/* Key Details Snapshot */}
           <div className="space-y-3 pt-2 text-xs border-t border-zinc-200/70 dark:border-white/5">
             <div>
-              <span className="font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-0.5">My Role / Contribution:</span>
+              <span className="font-mono text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-0.5">My Role / Contribution:</span>
               <p className="text-zinc-800 dark:text-zinc-200">{project.role}</p>
             </div>
             <div>
-              <span className="font-mono text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-0.5">Technical Challenge:</span>
+              <span className="font-mono text-zinc-600 dark:text-zinc-400 uppercase tracking-wider block mb-0.5">Technical Challenge:</span>
               <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">{project.technicalChallenge}</p>
             </div>
           </div>
 
           {/* Disclaimer if present */}
           {project.disclaimer && (
-            <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-white/10 text-xs text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
+            <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/80 border border-zinc-200 dark:border-white/10 text-xs text-zinc-600 dark:text-zinc-400 flex items-start gap-2">
               <AlertCircle size={14} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
               <span className="leading-snug">{project.disclaimer}</span>
             </div>
@@ -181,7 +181,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
               <div className="space-y-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
                 
                 <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 mb-1">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                     Overview &amp; Purpose
                   </h4>
                   <p className="text-zinc-800 dark:text-zinc-200">
@@ -190,7 +190,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 mb-1">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                     My Contribution
                   </h4>
                   <p className="text-zinc-800 dark:text-zinc-200">
@@ -199,7 +199,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
                 </div>
 
                 <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 mb-1">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                     Key Technical Challenge &amp; Architecture
                   </h4>
                   <p className="text-zinc-800 dark:text-zinc-200">
@@ -209,7 +209,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
 
                 {project.learnings && (
                   <div>
-                    <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 mb-1">
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1">
                       What I Learned &amp; Future Iterations
                     </h4>
                     <p className="text-zinc-800 dark:text-zinc-200">
@@ -228,7 +228,7 @@ export default function ProjectCard({ project }: { project: ProjectData }) {
                 )}
 
                 <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-600 dark:text-zinc-400 mb-2">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
                     Technologies Used
                   </h4>
                   <div className="flex flex-wrap gap-2">
